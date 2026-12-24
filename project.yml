@@ -1,0 +1,223 @@
+name: RStarCarControl
+
+options:
+  bundleIdPrefix: com.rstar
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    DEAD_CODE_STRIPPING: "YES"
+
+targets:
+  RStarCarControl:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: RStarCarControl/Sources
+      - path: RStarWidgets/WidgetSharedStore.swift
+      - path: RStarWidgets/WidgetCarColorizer.swift
+      - path: RStarCarControl/Core
+      - path: RStarCarControl/Network
+      - path: RStarCarControl/BleKey
+      - path: RStarCarControl/Car3d
+      - path: RStarCarControl/Core/JsBridgeShim.js
+        buildPhase: resources
+      - path: RStarCarControl/LaunchScreen.storyboard
+      - path: RStarCarControl/Assets.xcassets
+        buildPhase: resources
+      - path: RStarCarControl/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: RStarCarControl/Resources
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: RStarWidgetsExtension
+        embed: true
+      - sdk: Metal.framework
+      - sdk: MetalKit.framework
+      - sdk: QuartzCore.framework
+      - sdk: UIKit.framework
+      - sdk: Foundation.framework
+      - sdk: CoreGraphics.framework
+      - sdk: ImageIO.framework
+      - sdk: CoreVideo.framework
+      - sdk: Accelerate.framework
+      # Google Filament v1.74.0 iOS Metal 预编译 xcframework 依赖闭包（由 scripts/fetch_filament.py 提供）
+      # 经本地解析全部 .a 的 Mach-O LC_SYMTAB 符号表实证得出 24 库闭包（含隐藏依赖 libibl-lite 与 libmikktspace），
+      # 并按「引用者在前、被引用者在后」拓扑排序，确保静态链接器单遍解析无 undefined symbol
+      - framework: Vendor/filament/lib/libfilament-iblprefilter.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libcamutils.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libfilameshio.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libgltfio_core.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libibl.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libuberarchive.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libdracodec.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libgeometry.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libibl-lite.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libktxreader.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libstb.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libuberzlib.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libbasis_transcoder.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libfilament.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libimage.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libmeshoptimizer.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libmikktspace.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libbackend.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libfilaflat.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libfilabridge.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libfilamat.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libshaders.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libsmol-v.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libutils.xcframework
+        embed: false
+        link: true
+      - framework: Vendor/filament/lib/libzstd.xcframework
+        embed: false
+        link: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rstar.carcontrol
+        PRODUCT_NAME: RStarCarControl
+        INFOPLIST_FILE: RStarCarControl/Info.plist
+        CODE_SIGN_ENTITLEMENTS: RStarCarControl/RStarCarControl.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        HEADER_SEARCH_PATHS:
+          - $(inherited)
+          - $(SRCROOT)/Vendor/filament/include
+          - $(SRCROOT)/RStarCarControl/Sources
+          - $(SRCROOT)/RStarCarControl/Core
+          - $(SRCROOT)/RStarCarControl/Car3d
+        LIBRARY_SEARCH_PATHS:
+          - $(inherited)
+          - $(SRCROOT)/Vendor/filament/lib
+        CLANG_CXX_LANGUAGE_STANDARD: gnu++17
+        CLANG_CXX_LIBRARY: libc++
+        SWIFT_OBJC_BRIDGING_HEADER: RStarCarControl/Car3d/Car3d-Bridging-Header.h
+        CLANG_ENABLE_OBJC_ARC: "YES"
+        OTHER_LDFLAGS:
+          - $(inherited)
+          - -lc++
+      configs:
+        Release:
+          GCC_PREPROCESSOR_DEFINITIONS:
+            - $(inherited)
+            - NDEBUG=1
+
+  RStarWidgetsExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: RStarWidgets
+      - path: RStarWidgetsExtension/Resources
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rstar.carcontrol.widgets
+        PRODUCT_NAME: RStarWidgetsExtension
+        INFOPLIST_FILE: RStarWidgetsExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: RStarWidgetsExtension/RStarWidgetsExtension.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+
+  RStarTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: RStarTests
+    dependencies:
+      - target: RStarCarControl
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rstar.carcontrol.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_TARGET_NAME: RStarCarControl
+        TARGETED_DEVICE_FAMILY: "1"
+
+schemes:
+  RStarCarControl:
+    shared: true
+    build:
+      targets:
+        RStarCarControl: all
+        RStarWidgetsExtension: all
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - name: RStarTests
+          parallelizable: false
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
