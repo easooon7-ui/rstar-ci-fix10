@@ -1181,7 +1181,7 @@ final class DkCloudClient {
                     break
                 }
             }
-            trace("k15 list(dev=\(String(dc.prefix(8)))) brief=\(r.brief())")
+            trace("k15 list(dev=\(String(dc.prefix(8)))) HTTP \(r.status) code=\(r.codeStr) \(r.msg())")
         }
         if rowsV15.isEmpty {
             trace("k15: v1.5 列表为空")
@@ -1220,12 +1220,12 @@ final class DkCloudClient {
                         let tag = "k15[\(knIdx)][\(vIdx)][\(variant)]"
                         let r = postJson(Self.pathKeyInfoV15, body, tag, timeout: 6.5)
                         guard r.ok(), let j = r.json else {
-                            trace("\(tag) \(r.brief())")
+                            trace("\(tag) HTTP \(r.status) code=\(r.codeStr) \(r.msg())")
                             continue
                         }
                         let dataObj = (j["data"] as? [String: Any]) ?? [:]
                         if dataObj.isEmpty {
-                            trace("\(tag) data not object brief=\(r.brief())")
+                            trace("\(tag) data not object HTTP \(r.status) code=\(r.codeStr)")
                             continue
                         }
                         let t = extractKeyTriple(j)
@@ -1259,7 +1259,7 @@ final class DkCloudClient {
             ["dkId", "deviceId", "vin"],
         ]
         var fallbackOut: [String: Any]? = nil
-        var fallbackHint = (row: [String: Any]?, dc: "", urlIdx: 0)
+        var fallbackHint: (dc: String, urlIdx: Int) = ("", 0)
 
         for (urlIdx, url) in urls.enumerated() {
             for dc in devSet {
@@ -1280,7 +1280,7 @@ final class DkCloudClient {
                     let tag = "info[\(urlIdx)][\(cIdx)]"
                     let r = postJson(url, body, tag, timeout: 6.5)
                     guard r.ok(), let j = r.json else {
-                        trace("\(tag) \(r.brief())")
+                        trace("\(tag) HTTP \(r.status) code=\(r.codeStr) \(r.msg())")
                         continue
                     }
                     guard let data = j["data"] as? [String: Any] else {
@@ -1319,7 +1319,7 @@ final class DkCloudClient {
                         }
                         if fallbackOut == nil {
                             fallbackOut = out
-                            fallbackHint = (nil, dc, urlIdx)
+                            fallbackHint = (dc, urlIdx)
                         }
                     }
                     trace("\(tag) keys=\(data.count) dk=\(t.dk.isEmpty ? 0 : 1) iden=\(t.ident.isEmpty ? 0 : 1) comm=\(t.comm.isEmpty ? 0 : 1) -> continue")
@@ -1338,6 +1338,28 @@ final class DkCloudClient {
     }
 
     // 兼容旧接口包装（runActivateMain 等处继续可用，内部全部走新版精确链路）
+    /// 兼容激活流程的列表行物料兜底：提取行内可用密钥并交由 persistMaterial 合并落盘（带防降级保护）
+    @discardableResult
+    private func saveMaterialIfPresent(from rawRoot: Any, fallbackRow: [String: Any]?, dkIdHint: String, temIdHint: String, protoHint: String, source: String) -> Bool {
+        let digitalKey = Self.findStringDeep(rawRoot, keys: ["digitalKey", "digitalkey"])
+        guard !digitalKey.isEmpty else { return false }
+        let ident = Self.findStringDeep(rawRoot, keys: ["identityKey", "identitykey"])
+        var comm = Self.findStringDeep(rawRoot, keys: ["communicateKey", "communicationKey", "communicatekey", "communicationkey"])
+        if comm.isEmpty, let row = fallbackRow {
+            comm = Self.pickStr(row, ["communicateKey", "communicationKey", "communicatekey", "communicationkey"])
+        }
+        let proto = protoHint.isEmpty ? "dk15" : protoHint
+        var out: [String: Any] = (rawRoot as? [String: Any]) ?? [:]
+        if let row = fallbackRow { for (k, v) in row where out[k] == nil { out[k] = v } }
+        if let d = out["data"] as? [String: Any] { for (k, v) in d { out[k] = v } }
+        out["digitalKey"] = digitalKey
+        if !ident.isEmpty { out["identityKey"] = ident }
+        if !comm.isEmpty { out["communicateKey"] = comm }
+        out["protocol"] = proto
+        let merged = persistMaterial(dataObj: out, fallbackRow: fallbackRow, dkIdHint: dkIdHint, temIdHint: temIdHint, vinHint: curVin(), devHint: bindDevExact(), proto: proto, source: source, rawJson: "")
+        return !Self.pickStr(merged, ["digitalKey"]).isEmpty
+    }
+
     private func pullKeyInfo(dkId: String, temId: String, row: [String: Any]?) -> Bool {
         let hint = row.map { Self.pickStr($0, ["deviceId", "bindDeviceId", "phoneId", "mobileId"]) } ?? ""
         let ok = pullInfoExact(dkId: dkId.isEmpty ? (row.map { Self.dkIdOf($0) } ?? "") : dkId, hintDev: hint)
