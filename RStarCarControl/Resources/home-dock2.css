@@ -1,0 +1,152 @@
+/* v60 · 首页新滚动：页头覆盖在视频上滚走，视频吸顶后收成圆角卡片；内容自然上滑、逐卡真实渐隐 */
+html body #pHome .home-head{
+  position:relative !important;
+  top:auto !important;
+  z-index:3 !important;
+}
+html body #pHome .hero{
+  position:sticky !important;
+  top:calc(0px - var(--top,2.6rem) - 2.2rem) !important;
+  z-index:0 !important;
+  margin:calc(-1 * (var(--top,2.6rem) + 9.8rem)) -2.8rem 0 !important;
+  border-radius:0;
+  overflow:hidden !important;
+  transform:none !important;
+}
+html body #pHome .hero-gap{
+  height:0;
+  margin:0;
+  padding:0;
+  border:0;
+  overflow:visible !important;
+  pointer-events:none;
+}
+html body #pHome .home-flow{ z-index:1 !important; }
+html body #pHome{ overflow-anchor:none !important; }
+html body #pHome .hero,
+html body #pHome .home-flow{ overflow-anchor:none !important; }
+html body #pHome.dock .hero{
+  z-index:0 !important;
+  margin:calc(-1 * (var(--top,2.6rem) + 9.8rem)) -2.8rem 0 !important;
+}
+/* b431 · 只有真正停在最小圆角卡位置才把视频提到最上层 */
+html body #pHome.heroTop .hero{ z-index:80 !important; }
+html body #pHome.dock .hero::after{ display:none !important; }
+html body #pHome.dock .hfade{ display:none !important; }
+html body #pHome.dock #spinVid{
+  opacity:1 !important;
+  visibility:visible !important;
+  z-index:2 !important;
+}
+html body #pHome.dock .stat-row{ overflow:visible !important; }
+
+.dock-tail{height:0;}
+
+
+/* b347：浅色首页底色与顶部遮挡，避免停靠时顶部出现白条/内容回窜 */
+html body.light #pHome{ background:#F6F7F8 !important; }
+html, html body.light{ background:#F6F7F8 !important; }
+html body:not(.light){ background:#000000 !important; }
+html body #pHome .dock-top-shade{
+  display:none !important;
+  position:fixed !important; left:0; right:0; top:0; height:0;
+  z-index:79 !important; pointer-events:none; overflow:hidden !important;
+  background:#F6F7F8 !important;
+}
+/* 模糊图固定成一层，父层只改变高度裁剪，避免滚动时反复做全宽模糊 */
+html body #pHome .dock-top-shade::before{
+  content:''; position:absolute; left:-4%; right:-4%; top:0; height:180px;
+  background-image:url('car_home.jpg') !important;
+  background-position:50% 0% !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  filter:blur(10px) saturate(.95);
+  transform:scale(1.08);
+  transform-origin:50% 0%;
+  opacity:.92;
+}
+html body:not(.light) #pHome .dock-top-shade{
+  background:#000 !important;
+}
+html body:not(.light) #pHome .dock-top-shade::before{
+  display:none;
+}
+
+
+
+/* b429 · 初始车模视频在最底层；仅收缩成最小圆角卡并吸附后（dock）才提到最上层。
+   车控行及以下整体上移 26px */
+html body #pHome .home-flow{ position:relative !important; top:-26px !important; }
+
+/* b438 · 续航卡最上层 4px 内描边：颜色取当前模式的模块色，覆盖在内容之上 */
+#pHome .hbig.is-range::after{
+  content:'' !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:9 !important;
+  border-radius:inherit !important;
+  box-shadow:inset 0 0 0 4px var(--card) !important;
+  pointer-events:none !important;
+}
+
+/* b440 · 深色模式内描边改为续航卡背景色 #1B1B1B */
+html body:not(.light) #pHome .hbig.is-range::after{
+  box-shadow:inset 0 0 0 4px #1B1B1B !important;
+}
+
+
+/* b461 · 车模模块整体上移 20px（位移在 home-dock2.js measure 校正目标中实现）；其余保持 b460 */
+html body #pHome .hero{
+  position:relative !important;
+  top:auto !important;
+  transform:none !important;
+  clip-path:none !important;
+  -webkit-clip-path:none !important;
+}
+
+/* =====================================================================
+   b730 · 方案1：hero 固定绝对定位贴顶 -21px，页头保持旧版流内 relative
+   叠放。旧模型 hero 靠负 margin-top 抵消页头高度：首帧走 CSS 兜底，JS
+   再按真实 headH 覆写内联 margin，两次基准切换把 flow/quick/grid 整体
+   上拉一截。改为 hero 脱离文档流绝对定位贴顶，页头仍按旧版 relative
+   正常占位，flow 位置由 hero-gap 占位复刻，首帧=终态，不再随页头高度
+   回流跳变。
+   ===================================================================== */
+html body #pHome .home-head{
+  position:relative !important;
+  top:3.5rem !important;
+  left:auto !important;
+  right:auto !important;
+  z-index:3 !important;
+  /* 固定占位高度：首帧即终态高度，避免页头文字/徽标回流长高时把下方
+     车控行与卡片整体往下推；内部内容纵向排布，溢出不裁剪 */
+  height:15.8rem !important;
+  overflow:visible !important;
+}
+html body #pHome .hero{
+  position:absolute !important;
+  top:-21px !important;
+  left:-2.8rem !important;
+  right:-2.8rem !important;
+  margin:0 !important;
+  margin-top:0 !important;
+  z-index:0 !important;
+  border-radius:0 !important;
+  overflow:hidden !important;
+  transform:none !important;
+  clip-path:none !important;
+  -webkit-clip-path:none !important;
+}
+/* 占位复刻 hero 原流内底边：hero 高 - 贴顶 21 - 状态栏 --top - 页头高度
+   （页头高度按字号标定，与旧版版式一致） */
+html body #pHome .hero-gap{
+  height:calc(93.75vw + 5.5vw + 200px - 21px - var(--top,2.6rem) - 15.8rem) !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+@media (max-height:720px){
+  html body #pHome .hero-gap{
+    height:calc(24rem + 200px - 21px - var(--top,2.6rem) - 15.8rem) !important;
+  }
+}
