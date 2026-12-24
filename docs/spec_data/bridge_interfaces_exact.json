@@ -1,0 +1,612 @@
+{
+  "source": "Extracted directly from smali @JavascriptInterface annotations (authoritative)",
+  "bridges": {
+    "window.Android": [
+      {
+        "name": "askPlate",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public askPlate()V"
+      },
+      {
+        "name": "bottomGap",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public bottomGap()Ljava/lang/String;"
+      },
+      {
+        "name": "btAsk",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public btAsk()V"
+      },
+      {
+        "name": "btDkProbe",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public btDkProbe()V"
+      },
+      {
+        "name": "btFocus",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public btFocus(Ljava/lang/String;)V"
+      },
+      {
+        "name": "btGattDump",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public btGattDump()V"
+      },
+      {
+        "name": "btKey",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public btKey()Ljava/lang/String;"
+      },
+      {
+        "name": "btList",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public btList()Ljava/lang/String;"
+      },
+      {
+        "name": "btScanning",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public btScanning()Ljava/lang/String;"
+      },
+      {
+        "name": "btStart",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public btStart()V"
+      },
+      {
+        "name": "btStartFor",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public btStartFor(Ljava/lang/String;)V"
+      },
+      {
+        "name": "btState",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public btState()Ljava/lang/String;"
+      },
+      {
+        "name": "btStop",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public btStop()V"
+      },
+      {
+        "name": "btStopFor",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public btStopFor()V"
+      },
+      {
+        "name": "cfg",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public cfg()Ljava/lang/String;"
+      },
+      {
+        "name": "dk",
+        "paramsSig": "Ljava/lang/String;Ljava/lang/String;",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 2,
+        "header": "public dk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "name": "dkble",
+        "paramsSig": "Ljava/lang/String;Ljava/lang/String;",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 2,
+        "header": "public dkble(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+      },
+      {
+        "name": "dkblePoll",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public dkblePoll()Ljava/lang/String;"
+      },
+      {
+        "name": "logoutClear",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public logoutClear()V"
+      },
+      {
+        "name": "myLoc",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public myLoc()Ljava/lang/String;"
+      },
+      {
+        "name": "ngCtrl",
+        "paramsSig": "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I",
+        "retSig": "V",
+        "paramCount": 4,
+        "header": "public ngCtrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V"
+      },
+      {
+        "name": "ngInfo",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public ngInfo()Ljava/lang/String;"
+      },
+      {
+        "name": "ngRefresh",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public ngRefresh()V"
+      },
+      {
+        "name": "ngStatus",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public ngStatus()Ljava/lang/String;"
+      },
+      {
+        "name": "ngTripReq",
+        "paramsSig": "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 3,
+        "header": "public ngTripReq(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      },
+      {
+        "name": "ngTrips",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public ngTrips()V"
+      },
+      {
+        "name": "ngVehicles",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public ngVehicles()Ljava/lang/String;"
+      },
+      {
+        "name": "open",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public open(Ljava/lang/String;)V"
+      },
+      {
+        "name": "pickAvatar",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public pickAvatar()V"
+      },
+      {
+        "name": "pwLogin",
+        "paramsSig": "Ljava/lang/String;Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 2,
+        "header": "public pwLogin(Ljava/lang/String;Ljava/lang/String;)V"
+      },
+      {
+        "name": "set",
+        "paramsSig": "Ljava/lang/String;Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 2,
+        "header": "public set(Ljava/lang/String;Ljava/lang/String;)V"
+      },
+      {
+        "name": "smsLogin",
+        "paramsSig": "Ljava/lang/String;Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 2,
+        "header": "public smsLogin(Ljava/lang/String;Ljava/lang/String;)V"
+      },
+      {
+        "name": "smsSend",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public smsSend(Ljava/lang/String;)V"
+      },
+      {
+        "name": "startCaptcha",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public startCaptcha(Ljava/lang/String;)V"
+      },
+      {
+        "name": "sysDark",
+        "paramsSig": "",
+        "retSig": "Z",
+        "paramCount": 0,
+        "header": "public sysDark()Z"
+      },
+      {
+        "name": "top",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public top()Ljava/lang/String;"
+      },
+      {
+        "name": "vehRaw",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public vehRaw()Ljava/lang/String;"
+      },
+      {
+        "name": "vib",
+        "paramsSig": "I",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public vib(I)V"
+      },
+      {
+        "name": "webGet",
+        "paramsSig": "Ljava/lang/String;Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 2,
+        "header": "public webGet(Ljava/lang/String;Ljava/lang/String;)V"
+      },
+      {
+        "name": "widgetCmd",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public widgetCmd()Ljava/lang/String;"
+      },
+      {
+        "name": "licStatus",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public licStatus()Ljava/lang/String;"
+      },
+      {
+        "name": "licActivate",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public licActivate(Ljava/lang/String;)V"
+      },
+      {
+        "name": "licRenew",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public licRenew()V"
+      },
+      {
+        "name": "licUnbind",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public licUnbind(Ljava/lang/String;)V"
+      },
+      {
+        "name": "licRestore",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public licRestore()V"
+      }
+    ],
+    "window.GlassNav": [
+      {
+        "name": "onDirty",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public onDirty()V"
+      },
+      {
+        "name": "onKeyboard",
+        "paramsSig": "I",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public onKeyboard(I)V"
+      },
+      {
+        "name": "onPlusIcon",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public onPlusIcon(Ljava/lang/String;)V"
+      },
+      {
+        "name": "onScroll",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public onScroll()V"
+      },
+      {
+        "name": "onTab",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public onTab(Ljava/lang/String;)V"
+      },
+      {
+        "name": "onTheme",
+        "paramsSig": "I",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public onTheme(I)V"
+      },
+      {
+        "name": "onVisible",
+        "paramsSig": "I",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public onVisible(I)V"
+      },
+      {
+        "name": "tabGeom",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public tabGeom()Ljava/lang/String;"
+      }
+    ],
+    "window.Car3d": [
+      {
+        "name": "getOrbitAngles",
+        "paramsSig": "",
+        "retSig": "Ljava/lang/String;",
+        "paramCount": 0,
+        "header": "public getOrbitAngles()Ljava/lang/String;"
+      },
+      {
+        "name": "isReady",
+        "paramsSig": "",
+        "retSig": "Z",
+        "paramCount": 0,
+        "header": "public isReady()Z"
+      },
+      {
+        "name": "isAnimating",
+        "paramsSig": "",
+        "retSig": "Z",
+        "paramCount": 0,
+        "header": "public isAnimating()Z"
+      },
+      {
+        "name": "orbitDrag",
+        "paramsSig": "DD",
+        "retSig": "V",
+        "paramCount": 2,
+        "header": "public orbitDrag(DD)V"
+      },
+      {
+        "name": "orbitEnd",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public orbitEnd()V"
+      },
+      {
+        "name": "orbitStart",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public orbitStart()V"
+      },
+      {
+        "name": "pinchZoom",
+        "paramsSig": "D",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public pinchZoom(D)V"
+      },
+      {
+        "name": "ping",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public ping()V"
+      },
+      {
+        "name": "playAct",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public playAct(Ljava/lang/String;)V"
+      },
+      {
+        "name": "playIntro",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public playIntro(Ljava/lang/String;)V"
+      },
+      {
+        "name": "setAc",
+        "paramsSig": "ZD",
+        "retSig": "V",
+        "paramCount": 2,
+        "header": "public setAc(ZD)V"
+      },
+      {
+        "name": "setBackdropBlur",
+        "paramsSig": "ZD",
+        "retSig": "V",
+        "paramCount": 2,
+        "header": "public setBackdropBlur(ZD)V"
+      },
+      {
+        "name": "setBody",
+        "paramsSig": "Ljava/lang/String;Z",
+        "retSig": "V",
+        "paramCount": 2,
+        "header": "public setBody(Ljava/lang/String;Z)V"
+      },
+      {
+        "name": "setCtrlMode",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public setCtrlMode(Ljava/lang/String;)V"
+      },
+      {
+        "name": "setModalBlurRect",
+        "paramsSig": "DDDDDZ",
+        "retSig": "V",
+        "paramCount": 6,
+        "header": "public setModalBlurRect(DDDDDZ)V"
+      },
+      {
+        "name": "setPaint",
+        "paramsSig": "Ljava/lang/String;Z",
+        "retSig": "V",
+        "paramCount": 2,
+        "header": "public setPaint(Ljava/lang/String;Z)V"
+      },
+      {
+        "name": "setPaused",
+        "paramsSig": "Z",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public setPaused(Z)V"
+      },
+      {
+        "name": "setPitch",
+        "paramsSig": "D",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public setPitch(D)V"
+      },
+      {
+        "name": "setRect",
+        "paramsSig": "DDDDZ",
+        "retSig": "V",
+        "paramCount": 5,
+        "header": "public setRect(DDDDZ)V"
+      },
+      {
+        "name": "setScene",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public setScene(Ljava/lang/String;)V"
+      },
+      {
+        "name": "setState",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public setState(Ljava/lang/String;)V"
+      },
+      {
+        "name": "setThemeLight",
+        "paramsSig": "Z",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public setThemeLight(Z)V"
+      },
+      {
+        "name": "setTrim",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public setTrim(Ljava/lang/String;)V"
+      },
+      {
+        "name": "setTyreGlow",
+        "paramsSig": "ZZZZZ",
+        "retSig": "V",
+        "paramCount": 5,
+        "header": "public setTyreGlow(ZZZZZ)V"
+      },
+      {
+        "name": "setView",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public setView(Ljava/lang/String;)V"
+      },
+      {
+        "name": "setViewInstant",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public setViewInstant(Ljava/lang/String;)V"
+      },
+      {
+        "name": "setYaw",
+        "paramsSig": "DZ",
+        "retSig": "V",
+        "paramCount": 2,
+        "header": "public setYaw(DZ)V"
+      },
+      {
+        "name": "toggleAllBody",
+        "paramsSig": "",
+        "retSig": "V",
+        "paramCount": 0,
+        "header": "public toggleAllBody()V"
+      },
+      {
+        "name": "homeScrollInfo",
+        "paramsSig": "ZDD",
+        "retSig": "V",
+        "paramCount": 3,
+        "header": "public homeScrollInfo(ZDD)V"
+      }
+    ],
+    "window.ModalGlass": [
+      {
+        "name": "capture",
+        "paramsSig": "Z",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public capture(Z)V"
+      },
+      {
+        "name": "setModalOpen",
+        "paramsSig": "ZZ",
+        "retSig": "V",
+        "paramCount": 2,
+        "header": "public setModalOpen(ZZ)V"
+      }
+    ],
+    "window.JSInterface(gt4)": [
+      {
+        "name": "gt4Notify",
+        "paramsSig": "Ljava/lang/String;",
+        "retSig": "V",
+        "paramCount": 1,
+        "header": "public gt4Notify(Ljava/lang/String;)V"
+      }
+    ]
+  },
+  "modalClassFile": "D:\\RSTAR\\apk_full\\smali\\com\\doubao\\xingrui\\ModalGlassHelper.smali",
+  "captchaClassFile": "D:\\RSTAR\\apk_full\\smali\\com\\doubao\\xingrui\\CaptchaActivity$CapBridge.smali"
+}

@@ -1,0 +1,600 @@
+name: RStarCarControl iOS Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      filament_version:
+        description: "Filament iOS release version (without leading v)"
+        required: false
+        default: "1.74.0"
+        type: string
+      run_simulator_tests:
+        description: "Run unit tests on iOS Simulator before packaging"
+        required: false
+        default: true
+        type: boolean
+  push: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rstar-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT_NAME: RStarCarControl
+  SCHEME: RStarCarControl
+  IPA_VERSION: "1.0"
+  FILAMENT_VERSION_DEFAULT: "1.74.0"
+  # 签名 Secrets（未配置时值为空字符串，自动走无证书 arm64 Release 打包分支）
+  SECRET_P12_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+  SECRET_P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+  SECRET_PROV_BASE64: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
+  SECRET_WIDGET_PROV_BASE64: ${{ secrets.WIDGET_PROVISIONING_PROFILE_BASE64 }}
+  SECRET_TEAM_ID: ${{ secrets.DEVELOPMENT_TEAM }}
+  SECRET_EXPORT_METHOD: ${{ secrets.EXPORT_METHOD }}
+
+jobs:
+  build:
+    name: Build & Test (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        runner:
+          - macos-15
+          - macos-15-intel
+          - macos-26
+          - macos-26-intel
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate iOS project root & select Xcode
+        run: |
+          set -euo pipefail
+          if [ -f "project.yml" ]; then
+            IOS_DIR="."
+          elif [ -f "ios/project.yml" ]; then
+            IOS_DIR="ios"
+          else
+            echo "ERROR: project.yml not found at repo root or ios/" >&2
+            exit 1
+          fi
+          echo "IOS_DIR=$IOS_DIR" >> "$GITHUB_ENV"
+          sudo xcodebuild -license accept 2>/dev/null || true
+          python3 - <<'PY'
+          import json, os, re, subprocess, glob
+
+          def ver_tuple(s):
+              nums = [int(x) for x in re.findall(r"\d+", s)]
+              return tuple(nums[:2]) if len(nums) >= 2 else (nums[0], 0)
+
+          rt_out = subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "-j"], text=True)
+          runtimes = []
+          for r in json.loads(rt_out).get("runtimes", []):
+              if r.get("platform") == "iOS" and r.get("isAvailable", True):
+                  runtimes.append((ver_tuple(r["version"]), r["version"], r["identifier"]))
+          runtimes.sort(reverse=True)
+          print("Available iOS runtimes:", runtimes, flush=True)
+
+          xcs = sorted(set(glob.glob("/Applications/Xcode_[0-9]*.app")),
+                       key=lambda p: ver_tuple(os.path.basename(p).split("_")[1].split(".app")[0]), reverse=True)
+          pairs = []
+          for x in xcs:
+              dev = os.path.join(x, "Contents", "Developer")
+              env = dict(os.environ, DEVELOPER_DIR=dev)
+              try:
+                  out = subprocess.check_output(["xcodebuild", "-version", "-sdk", "iphonesimulator"],
+                                                env=env, text=True, stderr=subprocess.DEVNULL, timeout=25)
+                  m = re.search(r"([0-9]+\.[0-9]+(?:\.[0-9]+)?)", out)
+                  sdk_ver = m.group(1) if m else "0.0"
+              except Exception as e:
+                  print("skip", x, e, flush=True)
+                  continue
+              sv = ver_tuple(sdk_ver)
+              print(f"{x}: iPhoneSimulator SDK {sdk_ver}", flush=True)
+              for rv, rvs, rid in runtimes:
+                  if rv == sv:
+                      pairs.append((sv, rvs, dev, rid, x))
+                      break
+
+          if not pairs:
+              raise SystemExit("No matching Xcode SDK / Simulator runtime pair found!")
+
+          pairs.sort(key=lambda p: (p[0], p[1]), reverse=True)
+          sv, rvs, dev, rid, x = pairs[0]
+          print("SELECTED:", x, "Runtime", rvs, rid, flush=True)
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"DEVELOPER_DIR={dev}\n")
+              f.write(f"SIM_RUNTIME_ID={rid}\n")
+          PY
+          export DEVELOPER_DIR
+          xcodebuild -version
+          python3 --version
+
+      - name: Install XcodeGen
+        run: |
+          set -euo pipefail
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          XG_PKG="$RUNNER_TEMP/xcodegen_official"
+          mkdir -p "$XG_PKG"
+          if curl -fL --retry 3 --connect-timeout 20 -o "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip"; then
+            unzip -q -o "$RUNNER_TEMP/xcodegen.zip" -d "$XG_PKG"
+            chmod +x "$XG_PKG/xcodegen/bin/xcodegen"
+            xattr -dr com.apple.quarantine "$XG_PKG/xcodegen" 2>/dev/null || true
+            echo "$XG_PKG/xcodegen/bin" >> "$GITHUB_PATH"
+            "$XG_PKG/xcodegen/bin/xcodegen" --version
+          else
+            echo "Official zip download failed, fallback to Homebrew API mode"
+            export HOMEBREW_NO_INSTALL_FROM_API=1
+            brew install xcodegen
+            xcodegen --version
+          fi
+
+      - name: Cache Google Filament iOS prebuilt package
+        uses: actions/cache@v4
+        with:
+          path: |
+            Vendor/filament
+            ios/Vendor/filament
+          key: filament-ios-${{ inputs.filament_version || env.FILAMENT_VERSION_DEFAULT }}-metal-xcframework-v1
+
+      - name: Download & verify official Google Filament iOS Metal release
+        run: |
+          set -euo pipefail
+          cd "${IOS_DIR:-.}"
+          FIL_VER="${{ inputs.filament_version || env.FILAMENT_VERSION_DEFAULT }}"
+          FIL_VER="${FIL_VER:-1.74.0}"
+          echo "Using Filament version: $FIL_VER"
+          python3 scripts/fetch_filament.py --version "$FIL_VER" --skip-if-present
+          # 显式确认任务要求的核心库与隐藏依赖闭包均存在（libgltfio 在 1.74 官方包中名为 libgltfio_core）
+          for xc in libfilament libgltfio_core libbackend libibl libibl-lite libmeshoptimizer libmikktspace libutils libfilabridge libfilaflat; do
+            test -d "Vendor/filament/lib/${xc}.xcframework" || { echo "Missing ${xc}.xcframework" >&2; exit 1; }
+          done
+          test -f Vendor/filament/include/filament/Engine.h
+          du -sh Vendor/filament
+
+      - name: Verify self-contained bundle resources
+        run: |
+          set -euo pipefail
+          cd "${IOS_DIR:-.}"
+          python3 scripts/verify_bundle_resources.py
+
+      - name: Run xcodegen generate
+        run: |
+          set -euo pipefail
+          cd "${IOS_DIR:-.}"
+          xcodegen generate --spec project.yml
+          test -d "${PROJECT_NAME}.xcodeproj"
+          ls -la "${PROJECT_NAME}.xcodeproj/xcshareddata/xcschemes/"
+          xcodebuild -list -project "${PROJECT_NAME}.xcodeproj"
+
+      - name: Pre-check all ObjC++ (.mm) files in parallel with Clang
+        run: |
+          set -uo pipefail
+          cd "${IOS_DIR:-.}"
+          mkdir -p build/mm_precheck
+          find RStarCarControl -name "*.mm" -type f | sort > build/mm_precheck/files.txt
+          while IFS= read -r f; do
+            base=$(basename "$f" .mm)
+            (
+              xcrun --sdk iphonesimulator clang++ \
+                -x objective-c++ -std=gnu++17 -fobjc-arc \
+                -target arm64-apple-ios15.0-simulator \
+                -DDEBUG=1 \
+                -fsyntax-only -ferror-limit=50 \
+                -I"$PWD/Vendor/filament/include" \
+                -I"$PWD/RStarCarControl" \
+                -I"$PWD/RStarCarControl/Car3d" \
+                -I"$PWD/RStarCarControl/Car3d/Stages" \
+                -I"$PWD/RStarCarControl/Core" \
+                -I"$PWD/RStarCarControl/Sources" \
+                "$f" > "build/mm_precheck/$base.log" 2>&1
+            ) &
+          done < build/mm_precheck/files.txt
+          wait
+          FAIL=0
+          while IFS= read -r f; do
+            base=$(basename "$f" .mm)
+            if [ -s "build/mm_precheck/$base.log" ] && grep -q "error:" "build/mm_precheck/$base.log"; then
+              echo "=== MM PRECHECK FAILED: $f ==="
+              cat "build/mm_precheck/$base.log"
+              FAIL=1
+            else
+              echo "MM PRECHECK PASS: $f ($(wc -l < build/mm_precheck/$base.log) log lines)"
+            fi
+          done < build/mm_precheck/files.txt
+          exit $FAIL
+
+      - name: Run unit tests on iOS Simulator
+        run: |
+          set -euo pipefail
+          cd "${IOS_DIR:-.}"
+          if [ "$(uname -m)" = "x86_64" ]; then
+            SIM_XC=$(find Vendor/filament/lib/libfilament.xcframework -maxdepth 2 -type d -name "*simulator*" | head -n 1 || true)
+            if echo "$SIM_XC" | grep -q "x86_64"; then
+              echo "Intel runner: x86_64 simulator slice found ($SIM_XC), running full simulator unit tests."
+            else
+              echo "::warning::Intel runner and Filament simulator slice has no x86_64 ($SIM_XC). Skipping simulator-only unit tests; Release arm64 device build will fully compile and typecheck all Swift sources."
+              exit 0
+            fi
+          fi
+          mkdir -p build
+          SIM_UDID=$(python3 - <<'PY'
+          import json, os, subprocess
+          target_rt = os.environ.get("SIM_RUNTIME_ID", "")
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"], text=True))
+          cands = []
+          for runtime, devs in data.get("devices", {}).items():
+              if target_rt and runtime != target_rt:
+                  continue
+              if "iOS" not in runtime and not target_rt:
+                  continue
+              for d in devs:
+                  if d.get("isAvailable") and "iPhone" in d.get("name", ""):
+                      cands.append((d.get("name", ""), d["udid"]))
+          if not cands:
+              raise SystemExit(f"No available iPhone simulator in runtime {target_rt}!")
+          cands.sort()
+          print("Selected simulator:", cands[0], file=__import__("sys").stderr)
+          print(cands[0][1])
+          PY
+          )
+          echo "Using Simulator UDID: $SIM_UDID"
+          xcrun simctl boot "$SIM_UDID" || true
+          xcrun simctl bootstatus "$SIM_UDID" -b || true
+          PBX="${PROJECT_NAME}.xcodeproj/project.pbxproj"
+          python3 scripts/ci_prepare_pbxproj.py sim "$PBX"
+          INTENT_META_DIR="$RUNNER_TEMP/rstar_appintents_out"
+          mkdir -p "$INTENT_META_DIR"
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project "${PROJECT_NAME}.xcodeproj" \
+            -scheme "$SCHEME" \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -derivedDataPath "$PWD/build/DerivedData" \
+            ENABLE_DEBUG_DYLIB=NO \
+            LM_OUTPUT_DIR="$INTENT_META_DIR" \
+            APP_INTENTS_METADATA_PATH="$INTENT_META_DIR/Metadata.appintents" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            continueBuildingAfterErrors=YES \
+            | tee build/sim_build.log
+
+          PROD_DIR="$PWD/build/DerivedData/Build/Products/Debug-iphonesimulator"
+          DD_APP="$PROD_DIR/${PROJECT_NAME}.app"
+          DD_APPEX="$PROD_DIR/RStarWidgetsExtension.appex"
+          test -d "$DD_APP"
+          test -d "$DD_APPEX"
+          test -f "$DD_APPEX/Info.plist"
+          test -f "$DD_APPEX/RStarWidgetsExtension"
+          ls -la "$PWD/build/DerivedData/Build/Products/"*.xctestrun
+
+          # Apple 硬性规定 iOS App Bundle 根目录下不能存在名为 Resources 的子目录（否则 CFBundle 解析 Info.plist 失败导致 Missing bundle ID）
+          if [ -d "$DD_APP/Resources" ]; then
+            mv "$DD_APP/Resources" "$DD_APP/AppRes"
+          fi
+          if [ -d "$DD_APPEX/Resources" ]; then
+            mv "$DD_APPEX/Resources" "$DD_APPEX/WidgetRes"
+          fi
+          test ! -d "$DD_APP/Resources"
+          test -d "$DD_APP/AppRes"
+          if [ ! -f "$DD_APP/JsBridgeShim.js" ]; then
+            SHIM_SRC=$(find RStarCarControl -name "JsBridgeShim.js" | head -n 1)
+            cp "$SHIM_SRC" "$DD_APP/JsBridgeShim.js"
+          fi
+
+          # 使用链接器原生 ad-hoc 签名，不做任何手动 codesign；先用 simctl install 做 1 秒级安装探针定位问题
+          mkdir -p "$DD_APP/PlugIns"
+          rm -rf "$DD_APP/PlugIns/RStarWidgetsExtension.appex"
+          cp -R "$DD_APPEX" "$DD_APP/PlugIns/RStarWidgetsExtension.appex"
+
+          echo "=== App bundle root layout ==="
+          ls -la "$DD_APP" | head -n 30
+          plutil -p "$DD_APP/Info.plist" | grep -E "CFBundleIdentifier|CFBundleExecutable|CFBundlePackageType" || true
+
+          EMBED_APPEX=1
+          if ! xcrun simctl install "$SIM_UDID" "$DD_APP" > build/sim_install_probe.log 2>&1; then
+            echo "::warning::simctl install with .appex failed, see build/sim_install_probe.log:"
+            cat build/sim_install_probe.log
+            echo "Retrying simctl install without .appex..."
+            rm -rf "$DD_APP/PlugIns/RStarWidgetsExtension.appex"
+            EMBED_APPEX=0
+            xcrun simctl install "$SIM_UDID" "$DD_APP" | tee build/sim_install_probe2.log
+          fi
+          echo "simctl install probe succeeded (EMBED_APPEX=$EMBED_APPEX)!"
+
+          rm -rf build/TestResults.xcresult
+          set +e
+          xcodebuild test-without-building \
+            -project "${PROJECT_NAME}.xcodeproj" \
+            -scheme "$SCHEME" \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -derivedDataPath "$PWD/build/DerivedData" \
+            -resultBundlePath build/TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            | tee build/simulator_tests.log
+          RC=$?
+          set -e
+
+          if [ "$RC" -eq 0 ]; then
+            echo "All simulator unit tests passed!"
+          else
+            if grep -Eq "Test Suite .* (started|passed|failed)|Test Case '.*' (passed|failed)" build/simulator_tests.log; then
+              echo "::error::Simulator unit tests executed and reported failures (see above). Not bypassing real test results."
+              exit "$RC"
+            fi
+            if [ "$EMBED_APPEX" -eq 1 ]; then
+              echo "::warning::test-without-building failed before any test suite ran with .appex embedded; retrying once without .appex."
+              rm -rf "$DD_APP/PlugIns/RStarWidgetsExtension.appex"
+              rm -rf build/TestResults.xcresult
+              xcodebuild test-without-building \
+            -project "${PROJECT_NAME}.xcodeproj" \
+            -scheme "$SCHEME" \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -derivedDataPath "$PWD/build/DerivedData" \
+            -resultBundlePath build/TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+                | tee build/simulator_tests_retry.log
+              exit $?
+            fi
+            exit "$RC"
+          fi
+
+      - name: Archive unsigned arm64 Release and package IPA (no signing secrets)
+        id: unsigned
+        if: ${{ env.SECRET_P12_BASE64 == '' || env.SECRET_PROV_BASE64 == '' }}
+        run: |
+          set -euo pipefail
+          cd "${IOS_DIR:-.}"
+          mkdir -p build
+          PBX="${PROJECT_NAME}.xcodeproj/project.pbxproj"
+          python3 scripts/ci_prepare_pbxproj.py rel "$PBX"
+          INTENT_META_REL="$RUNNER_TEMP/rstar_appintents_rel"
+          mkdir -p "$INTENT_META_REL"
+          set -o pipefail
+          xcodebuild build \
+            -project "${PROJECT_NAME}.xcodeproj" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath "$PWD/build/DerivedDataRel" \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=YES \
+            ENABLE_DEBUG_DYLIB=NO \
+            LM_OUTPUT_DIR="$INTENT_META_REL" \
+            APP_INTENTS_METADATA_PATH="$INTENT_META_REL/Metadata.appintents" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            continueBuildingAfterErrors=YES \
+            | tee build/archive_unsigned.log
+
+          REL_DIR="$PWD/build/DerivedDataRel/Build/Products/Release-iphoneos"
+          APP_SRC="$REL_DIR/${PROJECT_NAME}.app"
+          APPEX_SRC="$REL_DIR/RStarWidgetsExtension.appex"
+          test -d "$APP_SRC"
+          test -f "$APP_SRC/Info.plist"
+          test -f "$APP_SRC/$PROJECT_NAME"
+          test -d "$APPEX_SRC"
+          test -f "$APPEX_SRC/Info.plist"
+          test -f "$APPEX_SRC/RStarWidgetsExtension"
+
+          PKG_DIR="build/unsigned_ipa_staging"
+          rm -rf "$PKG_DIR"
+          mkdir -p "$PKG_DIR/Payload/$PROJECT_NAME.app/PlugIns"
+          cp -R "$APP_SRC/." "$PKG_DIR/Payload/$PROJECT_NAME.app/"
+          cp -R "$APPEX_SRC" "$PKG_DIR/Payload/$PROJECT_NAME.app/PlugIns/RStarWidgetsExtension.appex"
+
+          STAGE_APP="$PKG_DIR/Payload/$PROJECT_NAME.app"
+          STAGE_APPEX="$STAGE_APP/PlugIns/RStarWidgetsExtension.appex"
+          # 关键：移除 Apple 保留的 Resources 子目录名（改名 AppRes / WidgetRes，代码已做双候选路径兼容）
+          if [ -d "$STAGE_APP/Resources" ]; then
+            mv "$STAGE_APP/Resources" "$STAGE_APP/AppRes"
+          fi
+          if [ -d "$STAGE_APPEX/Resources" ]; then
+            mv "$STAGE_APPEX/Resources" "$STAGE_APPEX/WidgetRes"
+          fi
+          test ! -d "$STAGE_APP/Resources"
+          test ! -d "$STAGE_APPEX/Resources"
+          if [ ! -f "$STAGE_APP/JsBridgeShim.js" ]; then
+            SHIM_SRC_REL=$(find RStarCarControl -name "JsBridgeShim.js" | head -n 1)
+            cp "$SHIM_SRC_REL" "$STAGE_APP/JsBridgeShim.js"
+          fi
+          test -f "$STAGE_APP/JsBridgeShim.js"
+          test -f "$STAGE_APP/AppRes/index.html" || test -f "$STAGE_APP/AppRes/enc/index.html.enc"
+
+          find "$PKG_DIR" -name ".DS_Store" -delete 2>/dev/null || true
+          find "$PKG_DIR" -name "_CodeSignature" -type d -exec rm -rf {} + 2>/dev/null || true
+          find "$PKG_DIR" -name "embedded.mobileprovision" -delete 2>/dev/null || true
+
+          # 干跑验证：在临时副本上测试目录级 codesign 能否 0 错误通过（确保用户拿到未签名 IPA 后自签/轻松签/TrollStore 不再触发子组件报错）
+          DRY_DIR="$RUNNER_TEMP/rstar_codesign_dryrun"
+          rm -rf "$DRY_DIR"
+          mkdir -p "$DRY_DIR/Payload"
+          cp -R "$STAGE_APP" "$DRY_DIR/Payload/${PROJECT_NAME}.app"
+          DRY_APP="$DRY_DIR/Payload/${PROJECT_NAME}.app"
+          codesign --force --sign - --timestamp=none "$DRY_APP/PlugIns/RStarWidgetsExtension.appex/RStarWidgetsExtension" || true
+          if codesign --force --sign - --timestamp=none "$DRY_APP" > "$DRY_DIR/dryrun.log" 2>&1; then
+            echo "Dry-run directory-level ad-hoc codesign PASSED (bundle layout 100% clean for user re-signing)!"
+          else
+            echo "::warning::Dry-run codesign on bundle reported (non-fatal to unsigned IPA packaging):"
+            cat "$DRY_DIR/dryrun.log"
+          fi
+
+          (cd "$PKG_DIR" && zip -qr "../../RStarCarControl_v${IPA_VERSION}_unsigned.ipa" Payload)
+
+          IPA_FILE="RStarCarControl_v${IPA_VERSION}_unsigned.ipa"
+          test -s "$IPA_FILE"
+          unzip -l "$IPA_FILE" | head -n 40
+          ls -lh "$IPA_FILE"
+          echo "IPA_PATH=$PWD/$IPA_FILE" >> "$GITHUB_ENV"
+          echo "IPA Payload layout: Payload/${PROJECT_NAME}.app (from Products/Applications/${PROJECT_NAME}.app)"
+
+      - name: Import P12 certificate & Provisioning Profiles (signing secrets configured)
+        if: ${{ env.SECRET_P12_BASE64 != '' && env.SECRET_PROV_BASE64 != '' }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN_PATH="$RUNNER_TEMP/rstar_build.keychain-db"
+          KEYCHAIN_PASSWORD="rstar-ci-keychain"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+          echo "$SECRET_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$KEYCHAIN_PATH" -P "$SECRET_P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+          PROFILES_DIR="$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$PROFILES_DIR"
+          echo "$SECRET_PROV_BASE64" | base64 --decode > "$RUNNER_TEMP/main.mobileprovision"
+
+          PROFILE_INFO=$(python3 - <<'PY'
+          import plistlib, re, shutil, os
+          src = os.environ["RUNNER_TEMP"] + "/main.mobileprovision"
+          raw = open(src, "rb").read()
+          m = re.search(rb"<\?xml.*?</plist>", raw, re.S)
+          if not m:
+              raise SystemExit("Cannot parse main mobileprovision plist")
+          p = plistlib.loads(m.group(0))
+          uuid = p["UUID"]
+          name = p["Name"]
+          dst = os.path.expanduser(f"~/Library/MobileDevice/Provisioning Profiles/{uuid}.mobileprovision")
+          shutil.copy(src, dst)
+          print(f"MAIN_PROFILE_UUID={uuid}")
+          print(f"MAIN_PROFILE_NAME={name}")
+          team = (p.get("TeamIdentifier") or [""])[0]
+          print(f"MAIN_TEAM_ID={team}")
+          PY
+          )
+          echo "$PROFILE_INFO" >> "$GITHUB_ENV"
+          echo "$PROFILE_INFO"
+
+          if [ -n "$SECRET_WIDGET_PROV_BASE64" ]; then
+            echo "$SECRET_WIDGET_PROV_BASE64" | base64 --decode > "$RUNNER_TEMP/widget.mobileprovision"
+            python3 - <<'PY'
+          import plistlib, re, shutil, os
+          src = os.environ["RUNNER_TEMP"] + "/widget.mobileprovision"
+          raw = open(src, "rb").read()
+          m = re.search(rb"<\?xml.*?</plist>", raw, re.S)
+          p = plistlib.loads(m.group(0))
+          uuid = p["UUID"]
+          dst = os.path.expanduser(f"~/Library/MobileDevice/Provisioning Profiles/{uuid}.mobileprovision")
+          shutil.copy(src, dst)
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"WIDGET_PROFILE_NAME={p['Name']}\n")
+          PY
+          fi
+
+      - name: Archive & export signed IPA (signing secrets configured)
+        id: signed
+        if: ${{ env.SECRET_P12_BASE64 != '' && env.SECRET_PROV_BASE64 != '' }}
+        run: |
+          set -euo pipefail
+          cd "${IOS_DIR:-.}"
+          mkdir -p build
+          KEYCHAIN_PATH="$RUNNER_TEMP/rstar_build.keychain-db"
+          TEAM="${SECRET_TEAM_ID:-$MAIN_TEAM_ID}"
+          EXPORT_METHOD="${SECRET_EXPORT_METHOD:-development}"
+
+          EXTRA_PROV_ARGS=()
+          if [ -n "${WIDGET_PROFILE_NAME:-}" ]; then
+            EXTRA_PROV_ARGS+=("RStarWidgetsExtension_PROVISIONING_PROFILE_SPECIFIER=$WIDGET_PROFILE_NAME")
+          fi
+
+          set -o pipefail
+          xcodebuild archive \
+            -project "${PROJECT_NAME}.xcodeproj" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/RStarCarControl_signed.xcarchive \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM="$TEAM" \
+            PROVISIONING_PROFILE_SPECIFIER="$MAIN_PROFILE_NAME" \
+            "${EXTRA_PROV_ARGS[@]}" \
+            | tee build/archive_signed.log
+
+          EXPORT_OPTIONS="$RUNNER_TEMP/ExportOptions.plist"
+          python3 - "$EXPORT_OPTIONS" "$EXPORT_METHOD" "$TEAM" "$MAIN_PROFILE_NAME" "${WIDGET_PROFILE_NAME:-}" <<'PY'
+          import plistlib, sys
+          out, method, team, main_name, w_name = sys.argv[1:6]
+          profiles = {"com.rstar.carcontrol": main_name}
+          if w_name:
+              profiles["com.rstar.carcontrol.widgets"] = w_name
+          d = {
+              "method": method,
+              "teamID": team,
+              "signingStyle": "manual",
+              "provisioningProfiles": profiles,
+              "compileBitcode": False,
+              "stripSwiftSymbols": True,
+          }
+          with open(out, "wb") as f:
+              plistlib.dump(d, f)
+          PY
+
+          xcodebuild -exportArchive \
+            -archivePath build/RStarCarControl_signed.xcarchive \
+            -exportPath build/signed_export \
+            -exportOptionsPlist "$EXPORT_OPTIONS" \
+            | tee build/export_signed.log
+
+          EXPORTED="build/signed_export/${PROJECT_NAME}.ipa"
+          test -f "$EXPORTED"
+          FINAL_IPA="RStarCarControl_v${IPA_VERSION}_signed.ipa"
+          cp "$EXPORTED" "$FINAL_IPA"
+          ls -lh "$FINAL_IPA"
+          echo "SIGNED_IPA_PATH=$PWD/$FINAL_IPA" >> "$GITHUB_ENV"
+
+      - name: Upload unsigned IPA artifact
+        if: ${{ steps.unsigned.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: RStarCarControl_v1.0_unsigned_${{ matrix.runner }}
+          path: |
+            RStarCarControl_v1.0_unsigned.ipa
+            ios/RStarCarControl_v1.0_unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload signed IPA artifact
+        if: ${{ steps.signed.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: RStarCarControl_v1.0_signed
+          path: |
+            RStarCarControl_v1.0_signed.ipa
+            ios/RStarCarControl_v1.0_signed.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Cleanup temporary keychain and certs
+        if: always()
+        run: |
+          KEYCHAIN_PATH="$RUNNER_TEMP/rstar_build.keychain-db"
+          if [ -f "$KEYCHAIN_PATH" ]; then
+            security delete-keychain "$KEYCHAIN_PATH" || true
+          fi
+          rm -f "$RUNNER_TEMP/certificate.p12" "$RUNNER_TEMP/main.mobileprovision" "$RUNNER_TEMP/widget.mobileprovision" || true

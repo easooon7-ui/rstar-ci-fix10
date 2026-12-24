@@ -1,0 +1,1287 @@
+{
+  "source": "Car3dView.paintRecipe(String,Z)[F + index.html PAINT list + PAINT_MIGRATE (verified)",
+  "paramMeaning": {
+    "r0": "metallicBase: metallicFactor = r0 * 0.55",
+    "r1": "roughnessFactor: passed directly",
+    "r2": "clearCoatFactor: passed directly",
+    "r3": "clearCoatRoughnessFactor: passed directly",
+    "r4": "flakeNormalScale: if r4 > 0.001 and flake normal texture loaded -> normalIndex=0, normalScale=r4, normalMap=flakeTex, normalUvMatrix=MAT3(diag 10,10,1); else normalIndex=-1, normalScale=0",
+    "r5": "saturationScale (applied to linear RGB around Rec.709 luma)",
+    "r6": "brightnessScale (multiplier after saturation)",
+    "r7": "baseLinearR",
+    "r8": "baseLinearG",
+    "r9": "baseLinearB"
+  },
+  "baseColorFormula": "L = 0.2126*r7 + 0.7152*r8 + 0.0722*r9; outC = clamp(((rC - L)*r5 + L)*r6, 0.0, 1.0) for each channel; baseColorFactor=(outR,outG,outB,1.0), baseColorIndex=-1",
+  "flakeUvMatrixColMajor": [
+    10.0,
+    0.0,
+    0.0,
+    0.0,
+    10.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "clearCoatNormalIndex": -1,
+  "aoIndex": -1,
+  "aoStrength": 0.0,
+  "paIntMigrate": {
+    "#3f6a76": "#2f5c70",
+    "#e8eaea": "#f5f7fa",
+    "#16171a": "#1b1d1f",
+    "#0d0e10": "#24262d",
+    "#8b8f94": "#a6bccb",
+    "#4b4f57": "#5e6366",
+    "#c9ccce": "#bfc1c4",
+    "#86a8a4": "#4696ae",
+    "#8e1f24": "#b0222c",
+    "#5d7d6d": "#77958a",
+    "#436e5c": "#23554f",
+    "#4a6a52": "#23554f",
+    "#63666a": "#6f7b85",
+    "#8a7e97": "#7a6ca0",
+    "#a9b8ac": "#7d9ca7",
+    "#b0a2c3": "#817ca2",
+    "#2b4c73": "#455f7a",
+    "#8fa9bd": "#5b7e9b",
+    "#718c99": "#4696ae",
+    "#41464b": "#5e6366",
+    "#812c36": "#b0222c",
+    "#e7e9e8": "#f5f7fa",
+    "#aeb6be": "#bfc1c4",
+    "#17191d": "#24262d",
+    "#687783": "#a6bccb",
+    "#315e63": "#2f5c70",
+    "#526f56": "#23554f",
+    "#51415d": "#7a6ca0",
+    "#416b5b": "#77958a",
+    "#62656a": "#6f7b85",
+    "#6a9b91": "#7d9ca7",
+    "#315e91": "#455f7a",
+    "#202124": "#1b1d1f",
+    "#356a91": "#5b7e9b",
+    "#77647e": "#817ca2",
+    "#5d737c": "#4696ae",
+    "#a2a4a8": "#5e6366",
+    "#b84550": "#b0222c",
+    "#f7f7f8": "#f5f7fa",
+    "#f6f6f6": "#bfc1c4",
+    "#2c2c2f": "#24262d",
+    "#97999e": "#a6bccb",
+    "#4b6579": "#2f5c70",
+    "#557e6c": "#23554f",
+    "#615073": "#7a6ca0",
+    "#456f81": "#77958a",
+    "#9b9b9b": "#6f7b85",
+    "#597669": "#7d9ca7",
+    "#3f5986": "#455f7a",
+    "#292a2d": "#1b1d1f",
+    "#506984": "#5b7e9b",
+    "#654b6c": "#817ca2",
+    "#376b9d": "#43619b",
+    "#697c86": "#4696ae",
+    "#aaacaf": "#5e6366",
+    "#c45059": "#b0222c",
+    "#fafafc": "#f5f7fa",
+    "#f1f1f2": "#bfc1c4",
+    "#45454b": "#24262d",
+    "#9ea0a4": "#a6bccb",
+    "#506f81": "#2f5c70",
+    "#5d8676": "#23554f",
+    "#69557c": "#7a6ca0",
+    "#4b7689": "#77958a",
+    "#a2a2a4": "#6f7b85",
+    "#617c6f": "#7d9ca7",
+    "#456190": "#455f7a",
+    "#3f3f45": "#1b1d1f",
+    "#556f8b": "#5b7e9b",
+    "#6c5076": "#817ca2",
+    "#506c95": "#43619b"
+  },
+  "paints18": [
+    {
+      "id": "XINGRUI_PAINT_TIANQINGYOU",
+      "name": "天青釉",
+      "hex": "#4696ae",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0527,
+      "from": "21 部分配置",
+      "finish": "明快青蓝金属漆，修正为实车天青蓝",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0527,
+        1.0,
+        1.0,
+        0.061,
+        0.305,
+        0.423
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_XUANWUHUI",
+      "name": "玄武灰",
+      "hex": "#5e6366",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.09,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0552,
+      "from": "21–25",
+      "finish": "深石墨灰金属漆，压暗去银",
+      "recipe10": [
+        1.0,
+        0.09,
+        1.0,
+        0.02,
+        0.0552,
+        1.0,
+        1.0,
+        0.112,
+        0.125,
+        0.133
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_MARS_RED",
+      "name": "马尔斯红",
+      "hex": "#b0222c",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.07,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0502,
+      "from": "21 早期",
+      "finish": "高饱和深红金属漆，收敛粉调",
+      "recipe10": [
+        1.0,
+        0.07,
+        1.0,
+        0.02,
+        0.0502,
+        1.0,
+        1.0,
+        0.434,
+        0.016,
+        0.025
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_ICE_WHITE",
+      "name": "冰晶白",
+      "hex": "#f5f7fa",
+      "metallic_ui": 0.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0443,
+      "from": "21–26 长期提供",
+      "finish": "冷调珍珠白非金属基底",
+      "recipe10": [
+        0.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0443,
+        1.0,
+        1.0,
+        0.913,
+        0.93,
+        0.956
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_AURORA_SILVER",
+      "name": "极光银",
+      "hex": "#bfc1c4",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.129,
+      "from": "21–23",
+      "finish": "中性亮银金属漆，避免泛白",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.129,
+        1.0,
+        1.0,
+        0.521,
+        0.533,
+        0.552
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_MOYU_BLACK",
+      "name": "墨玉黑",
+      "hex": "#24262d",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.06,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.01,
+      "flake_ui": 0.0401,
+      "from": "21–25",
+      "finish": "近黑蓝灰层次，保留清漆高光",
+      "recipe10": [
+        1.0,
+        0.06,
+        1.0,
+        0.01,
+        0.0401,
+        1.0,
+        1.0,
+        0.018,
+        0.019,
+        0.026
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_CANGQIONG_GRAY",
+      "name": "苍穹灰",
+      "hex": "#a6bccb",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.09,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0502,
+      "from": "22后期起～26",
+      "finish": "冷调浅银蓝灰金属漆",
+      "recipe10": [
+        1.0,
+        0.09,
+        1.0,
+        0.02,
+        0.0502,
+        1.0,
+        1.0,
+        0.381,
+        0.503,
+        0.597
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_SHIQING",
+      "name": "石青",
+      "hex": "#2f5c70",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.069,
+      "from": "23 只此青绿专属",
+      "finish": "深邃青蓝珠光金属，对齐实车",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.069,
+        1.0,
+        1.0,
+        0.028,
+        0.107,
+        0.162
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_SHILV",
+      "name": "石绿",
+      "hex": "#23554f",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0627,
+      "from": "23 只此青绿专属；25部分版本重放",
+      "finish": "深祖母绿珠光金属，压暗去薄荷",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0627,
+        1.0,
+        1.0,
+        0.017,
+        0.091,
+        0.078
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_XIAOYAO_PURPLE",
+      "name": "逍遥紫",
+      "hex": "#7a6ca0",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0602,
+      "from": "24–26",
+      "finish": "灰调丁香紫金属珠光",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0602,
+        1.0,
+        1.0,
+        0.195,
+        0.15,
+        0.352
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_CAIQING",
+      "name": "采青色",
+      "hex": "#77958a",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0602,
+      "from": "24–26（多为1.5T专属）",
+      "finish": "灰调鼠尾草青绿金属",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0602,
+        1.0,
+        1.0,
+        0.184,
+        0.301,
+        0.254
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_MATTE_GRAY",
+      "name": "云砚磨砂灰",
+      "hex": "#6f7b85",
+      "metallic_ui": 0.0,
+      "roughness_ui": 0.55,
+      "clearCoat_ui": 0.0,
+      "clearCoatRoughness_ui": 0.0,
+      "flake_ui": 0.0148,
+      "from": "25–26 高配选装哑光",
+      "finish": "蓝调板岩灰哑光，压暗去浅灰",
+      "recipe10": [
+        0.0,
+        0.55,
+        0.0,
+        0.0,
+        0.0148,
+        1.0,
+        1.0,
+        0.159,
+        0.198,
+        0.235
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_YUEYA_QING",
+      "name": "月牙青",
+      "hex": "#7d9ca7",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0577,
+      "from": "26 东方曜",
+      "finish": "浅银青蓝金属，修正偏橄榄",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0577,
+        1.0,
+        1.0,
+        0.205,
+        0.332,
+        0.386
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_MOGAO_BLUE",
+      "name": "莫高蓝",
+      "hex": "#455f7a",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0577,
+      "from": "26 东方曜",
+      "finish": "敦煌藏青蓝金属珠光",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0577,
+        1.0,
+        1.0,
+        0.06,
+        0.114,
+        0.195
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_AGATE_BLACK",
+      "name": "玛瑙黑",
+      "hex": "#1b1d1f",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.05,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.01,
+      "flake_ui": 0.0376,
+      "from": "26 新款替换墨玉黑",
+      "finish": "高亮镜面黑，保留清漆高光",
+      "recipe10": [
+        1.0,
+        0.05,
+        1.0,
+        0.01,
+        0.0376,
+        1.0,
+        1.0,
+        0.011,
+        0.012,
+        0.014
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_AILIK_BLUE",
+      "name": "艾里克蓝",
+      "hex": "#5b7e9b",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0552,
+      "from": "26 i‑HEV 混动专属",
+      "finish": "温润湖蓝金属漆",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0552,
+        1.0,
+        1.0,
+        0.105,
+        0.209,
+        0.328
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_QINGSHAN_PURPLE",
+      "name": "晴山紫",
+      "hex": "#817ca2",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0602,
+      "from": "24 天宫版选装专属",
+      "finish": "灰调晴山紫珠光金属",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0602,
+        1.0,
+        1.0,
+        0.22,
+        0.202,
+        0.361
+      ]
+    },
+    {
+      "id": "XINGRUI_PAINT_STARRY_BLUE",
+      "name": "星空蓝（定制）",
+      "hex": "#43619b",
+      "metallic_ui": 1.0,
+      "roughness_ui": 0.08,
+      "clearCoat_ui": 1.0,
+      "clearCoatRoughness_ui": 0.02,
+      "flake_ui": 0.0627,
+      "from": "定制（非官方公示）",
+      "finish": "定制深邃星空蓝金属漆",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0627,
+        1.0,
+        1.0,
+        0.056,
+        0.12,
+        0.328
+      ]
+    }
+  ],
+  "allSmaliPaintRecipesByHex": {
+    "#4696ae": [
+      1.0,
+      0.08,
+      1.0,
+      0.02,
+      0.0527,
+      1.0,
+      1.0,
+      0.061,
+      0.305,
+      0.423
+    ],
+    "#5e6366": [
+      1.0,
+      0.09,
+      1.0,
+      0.02,
+      0.0552,
+      1.0,
+      1.0,
+      0.112,
+      0.125,
+      0.133
+    ],
+    "#b0222c": [
+      1.0,
+      0.07,
+      1.0,
+      0.02,
+      0.0502,
+      1.0,
+      1.0,
+      0.434,
+      0.016,
+      0.025
+    ],
+    "#f5f7fa": [
+      0.0,
+      0.08,
+      1.0,
+      0.02,
+      0.0443,
+      1.0,
+      1.0,
+      0.913,
+      0.93,
+      0.956
+    ],
+    "#bfc1c4": [
+      1.0,
+      0.08,
+      1.0,
+      0.02,
+      0.129,
+      1.0,
+      1.0,
+      0.521,
+      0.533,
+      0.552
+    ],
+    "#24262d": [
+      1.0,
+      0.06,
+      1.0,
+      0.01,
+      0.0401,
+      1.0,
+      1.0,
+      0.018,
+      0.019,
+      0.026
+    ],
+    "#a6bccb": [
+      1.0,
+      0.09,
+      1.0,
+      0.02,
+      0.0502,
+      1.0,
+      1.0,
+      0.381,
+      0.503,
+      0.597
+    ],
+    "#2f5c70": [
+      1.0,
+      0.08,
+      1.0,
+      0.02,
+      0.069,
+      1.0,
+      1.0,
+      0.028,
+      0.107,
+      0.162
+    ],
+    "#23554f": [
+      1.0,
+      0.08,
+      1.0,
+      0.02,
+      0.0627,
+      1.0,
+      1.0,
+      0.017,
+      0.091,
+      0.078
+    ],
+    "#7a6ca0": [
+      1.0,
+      0.08,
+      1.0,
+      0.02,
+      0.0602,
+      1.0,
+      1.0,
+      0.195,
+      0.15,
+      0.352
+    ],
+    "#77958a": [
+      1.0,
+      0.08,
+      1.0,
+      0.02,
+      0.0602,
+      1.0,
+      1.0,
+      0.184,
+      0.301,
+      0.254
+    ],
+    "#6f7b85": [
+      0.0,
+      0.55,
+      0.0,
+      0.0,
+      0.0148,
+      1.0,
+      1.0,
+      0.159,
+      0.198,
+      0.235
+    ],
+    "#7d9ca7": [
+      1.0,
+      0.08,
+      1.0,
+      0.02,
+      0.0577,
+      1.0,
+      1.0,
+      0.205,
+      0.332,
+      0.386
+    ],
+    "#455f7a": [
+      1.0,
+      0.08,
+      1.0,
+      0.02,
+      0.0577,
+      1.0,
+      1.0,
+      0.06,
+      0.114,
+      0.195
+    ],
+    "#1b1d1f": [
+      1.0,
+      0.05,
+      1.0,
+      0.01,
+      0.0376,
+      1.0,
+      1.0,
+      0.011,
+      0.012,
+      0.014
+    ],
+    "#5b7e9b": [
+      1.0,
+      0.08,
+      1.0,
+      0.02,
+      0.0552,
+      1.0,
+      1.0,
+      0.105,
+      0.209,
+      0.328
+    ],
+    "#817ca2": [
+      1.0,
+      0.08,
+      1.0,
+      0.02,
+      0.0602,
+      1.0,
+      1.0,
+      0.22,
+      0.202,
+      0.361
+    ],
+    "#43619b": [
+      1.0,
+      0.08,
+      1.0,
+      0.02,
+      0.0627,
+      1.0,
+      1.0,
+      0.056,
+      0.12,
+      0.328
+    ]
+  },
+  "paintRecipeDefault": [
+    1.0,
+    0.08,
+    1.0,
+    0.02,
+    0.069,
+    1.0,
+    1.0,
+    0.028,
+    0.107,
+    0.162
+  ],
+  "paramMeaning_full": {
+    "r0": "metallicBase: metallicFactor = r0 * 0.55",
+    "r1": "roughnessFactor: passed directly",
+    "r2": "clearCoatFactor: passed directly",
+    "r3": "clearCoatRoughnessFactor: passed directly",
+    "r4": "flakeNormalScale: if r4 > 0.001 and flake normal texture loaded -> normalIndex=0, normalScale=r4, normalMap=flakeTex, normalUvMatrix=MAT3(diag 10,10,1); else normalIndex=-1, normalScale=0",
+    "r5": "saturationScale (applied to linear RGB around Rec.709 luma)",
+    "r6": "brightnessScale (multiplier after saturation)",
+    "r7": "baseLinearR",
+    "r8": "baseLinearG",
+    "r9": "baseLinearB"
+  },
+  "paints18Contexts": [
+    {
+      "hex": "#4696ae",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0527,
+        1.0,
+        1.0,
+        0.061,
+        0.305,
+        0.423
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#5e6366",
+      "recipe10": [
+        1.0,
+        0.09,
+        1.0,
+        0.02,
+        0.0552,
+        1.0,
+        1.0,
+        0.112,
+        0.125,
+        0.133
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#b0222c",
+      "recipe10": [
+        1.0,
+        0.07,
+        1.0,
+        0.02,
+        0.0502,
+        1.0,
+        1.0,
+        0.434,
+        0.016,
+        0.025
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#f5f7fa",
+      "recipe10": [
+        0.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0443,
+        1.0,
+        1.0,
+        0.913,
+        0.93,
+        0.956
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#bfc1c4",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.129,
+        1.0,
+        1.0,
+        0.521,
+        0.533,
+        0.552
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#24262d",
+      "recipe10": [
+        1.0,
+        0.06,
+        1.0,
+        0.01,
+        0.0401,
+        1.0,
+        1.0,
+        0.018,
+        0.019,
+        0.026
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#a6bccb",
+      "recipe10": [
+        1.0,
+        0.09,
+        1.0,
+        0.02,
+        0.0502,
+        1.0,
+        1.0,
+        0.381,
+        0.503,
+        0.597
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#2f5c70",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.069,
+        1.0,
+        1.0,
+        0.028,
+        0.107,
+        0.162
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#23554f",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0627,
+        1.0,
+        1.0,
+        0.017,
+        0.091,
+        0.078
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#7a6ca0",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0602,
+        1.0,
+        1.0,
+        0.195,
+        0.15,
+        0.352
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#77958a",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0602,
+        1.0,
+        1.0,
+        0.184,
+        0.301,
+        0.254
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#6f7b85",
+      "recipe10": [
+        0.0,
+        0.55,
+        0.0,
+        0.0,
+        0.0148,
+        1.0,
+        1.0,
+        0.159,
+        0.198,
+        0.235
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#7d9ca7",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0577,
+        1.0,
+        1.0,
+        0.205,
+        0.332,
+        0.386
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#455f7a",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0577,
+        1.0,
+        1.0,
+        0.06,
+        0.114,
+        0.195
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#1b1d1f",
+      "recipe10": [
+        1.0,
+        0.05,
+        1.0,
+        0.01,
+        0.0376,
+        1.0,
+        1.0,
+        0.011,
+        0.012,
+        0.014
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#5b7e9b",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0552,
+        1.0,
+        1.0,
+        0.105,
+        0.209,
+        0.328
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#817ca2",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0602,
+        1.0,
+        1.0,
+        0.22,
+        0.202,
+        0.361
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    },
+    {
+      "hex": "#43619b",
+      "recipe10": [
+        1.0,
+        0.08,
+        1.0,
+        0.02,
+        0.0627,
+        1.0,
+        1.0,
+        0.056,
+        0.12,
+        0.328
+      ],
+      "contexts": [
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        },
+        {
+          "src": "index.html",
+          "kvs": [],
+          "cn": []
+        }
+      ]
+    }
+  ],
+  "target18HexOrder": [
+    "#4696ae",
+    "#5e6366",
+    "#b0222c",
+    "#f5f7fa",
+    "#bfc1c4",
+    "#24262d",
+    "#a6bccb",
+    "#2f5c70",
+    "#23554f",
+    "#7a6ca0",
+    "#77958a",
+    "#6f7b85",
+    "#7d9ca7",
+    "#455f7a",
+    "#1b1d1f",
+    "#5b7e9b",
+    "#817ca2",
+    "#43619b"
+  ]
+}

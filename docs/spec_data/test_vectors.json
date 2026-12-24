@@ -1,0 +1,24 @@
+{
+  "ngwSignTestVector": {
+    "method": "GET",
+    "url": "https://gric-g-api.geely.com/ms-vehicle-status/api/v2.0/vehicle/status/latest?target=new&latest=",
+    "headersInput": {
+      "x-app-id": "GEELYCNCH001M0001",
+      "x-tenant-id": "GEELY",
+      "x-timestamp": "1700000000000",
+      "x-api-signature-nonce": "00000000-1111-2222-3333-444444444444",
+      "x-api-signature-version": "2.1",
+      "authorization": "TEST_NG_TOKEN",
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "stringToSign": "authorization:TEST_NG_TOKEN\nx-api-signature-nonce:00000000-1111-2222-3333-444444444444\nx-api-signature-version:2.1\nx-app-id:GEELYCNCH001M0001\nx-tenant-id:GEELY\nx-timestamp:1700000000000\nlatest=&target=new\nGET\n/ms-vehicle-status/api/v2.0/vehicle/status/latest",
+    "stringToSignUtf8Hex": "617574686f72697a6174696f6e3a544553545f4e475f544f4b454e0a782d6170692d7369676e61747572652d6e6f6e63653a30303030303030302d313131312d323232322d333333332d3434343434343434343434340a782d6170692d7369676e61747572652d76657273696f6e3a322e310a782d6170702d69643a4745454c59434e43483030314d303030310a782d74656e616e742d69643a4745454c590a782d74696d657374616d703a313730303030303030303030300a6c61746573743d267461726765743d6e65770a4745540a2f6d732d76656869636c652d7374617475732f6170692f76322e302f76656869636c652f7374617475732f6c6174657374",
+    "expectedSignatureBase64": "unoWwdcMrC6O/3v2+bUgdvcxgPxFfX5nehPKhPt6eY8="
+  },
+  "vinAesCbcTestVector": {
+    "vin": "L6T7854Z8PD123456",
+    "keyAscii": "2cd8bafdd1c4789a",
+    "ivAscii": "765a61ce8a29a2e1",
+    "expectedBase64NoWrap": "IRy+PnpMhJXjjzfCKV/h483qtACqPPTZ0QoqAdUQ8Rw="
+  }
+}

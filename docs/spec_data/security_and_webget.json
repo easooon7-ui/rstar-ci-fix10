@@ -1,0 +1,8 @@
+{
+  "isAllowedWebGetUrlStrings": [
+    "https://",
+    "https",
+    ".",
+    ".is.autonavi.com"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "uuidFields": {
+    "p1": "02362aff-cf3a-11e1-efde-0002a5d5c51b",
+    "q1": "02362af7-cf3a-11e1-efde-0002a5d5c51b",
+    "r1": "6e400001-b5a3-f393-e0a9-e50e24dc4179",
+    "s1": "0000fdfd-0000-1000-8000-00805f9b34fb",
+    "u1": "02362a10-cf3a-11e1-efde-0002a5d5c51b",
+    "v1": "02362a11-cf3a-11e1-efde-0002a5d5c51b",
+    "w1": "02362a12-cf3a-11e1-efde-0002a5d5c51b",
+    "x1": "02362a13-cf3a-11e1-efde-0002a5d5c51b",
+    "y1": "6e400002-b5a3-f393-e0a9-e50e24dc4179",
+    "z1": "6e400003-b5a3-f393-e0a9-e50e24dc4179",
+    "A1": "00002902-0000-1000-8000-00805f9b34fb"
+  },
+  "instanceUuidFields": {},
+  "gattRoleMethods": [
+    {
+      "method": ".method public final A()V",
+      "uuidFieldsRef": [],
+      "propsMasks": [
+        "0x8"
+      ],
+      "opsCount": 5,
+      "opsSample": [
+        "invoke-virtual {v5}, Landroid/bluetooth/BluetoothGattCharacteristic;->getProperties()I",
+        "and-int/lit8 v6, v6, 0x8",
+        "invoke-virtual {v5, v9}, Landroid/bluetooth/BluetoothGattCharacteristic;->setValue([B)Z",
+        "invoke-virtual {v5, v6}, Landroid/bluetooth/BluetoothGattCharacteristic;->setWriteType(I)V",
+        "invoke-virtual {v1, v5}, Landroid/bluetooth/BluetoothGatt;->writeCharacteristic(Landroid/bluetooth/BluetoothGa"
+      ]
+    },
+    {
+      "method": ".method public final D(Landroid/bluetooth/BluetoothGatt;)V",
+      "uuidFieldsRef": [
+        "A1=00002902-0000-1000-8000-00805f9b34fb",
+        "v1=02362a11-cf3a-11e1-efde-0002a5d5c51b"
+      ],
+      "propsMasks": [
+        "0x20",
+        "0x10"
+      ],
+      "opsCount": 10,
+      "opsSample": [
+        "invoke-virtual {p1, v0}, Landroid/bluetooth/BluetoothGatt;->requestMtu(I)Z",
+        "invoke-virtual {p1, v1, v2}, Landroid/bluetooth/BluetoothGatt;->setCharacteristicNotification(Landroid/bluetoo",
+        "sget-object v5, Lo/d1;->A1:Ljava/util/UUID;",
+        "invoke-virtual {v1, v5}, Landroid/bluetooth/BluetoothGattCharacteristic;->getDescriptor(Ljava/util/UUID;)Landr",
+        "sget-object v7, Lo/d1;->v1:Ljava/util/UUID;",
+        "invoke-virtual {v1}, Landroid/bluetooth/BluetoothGattCharacteristic;->getProperties()I",
+        "and-int/lit8 v6, v6, 0x20",
+        "invoke-virtual {v1}, Landroid/bluetooth/BluetoothGattCharacteristic;->getProperties()I",
+        "and-int/lit8 v2, v2, 0x10",
+        "invoke-virtual {v5, v2}, Landroid/bluetooth/BluetoothGattDescriptor;->setValue([B)Z"
+      ]
+    }
+  ],
+  "bleKey": {
+    "path": "D:\\RSTAR\\apk_full\\smali_classes2\\cn\\asea\\geely_car\\BleKey.smali",
+    "onMethodCallStrings": [
+      "peCommand",
+      "startAdvertise",
+      "stopAdvertise",
+      "dk15TboxActive",
+      "command"
+    ],
+    "onMethodCallCalls": []
+  }
+}

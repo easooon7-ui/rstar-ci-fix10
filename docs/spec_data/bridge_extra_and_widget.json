@@ -1,0 +1,32 @@
+{
+ "GlassBar_tabGeom_strings": [],
+ "widget_smali_files": [
+  "smali\\com\\doubao\\xingrui\\WidgetActionActivity.smali",
+  "smali\\com\\doubao\\xingrui\\WidgetActionReceiver.smali",
+  "smali\\com\\doubao\\xingrui\\WidgetCarRenderer.smali",
+  "smali\\com\\doubao\\xingrui\\WidgetCommandRouter.smali",
+  "smali\\com\\doubao\\xingrui\\WidgetProvider.smali",
+  "smali\\com\\doubao\\xingrui\\WidgetSmallProvider.smali"
+ ],
+ "nightLake_fields": {
+  "key": "nightLake",
+  "nameZh": "夜·星河",
+  "bgTop": "010207",
+  "bgBot": "17130f",
+  "f4": "0.86",
+  "f5": "0.00",
+  "envI": "0.35",
+  "sunColor": "c8dcff",
+  "sunI": "0.68",
+  "sunX": "-6.5",
+  "sunY": "8.5",
+  "sunZ": "-5.0",
+  "rimColor": "7fa8e0",
+  "rimI": "0.62",
+  "rimX": "7.5",
+  "rimY": "4.5",
+  "rimZ": "-8.0",
+  "f17": "0.06",
+  "f18": "1.02"
+ }
+}

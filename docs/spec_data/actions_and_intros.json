@@ -1,0 +1,1960 @@
+{
+  "source": "Car3dView.smali (<clinit> String[18], INTROS Map 9 entries, applyAct, setCabinCutaway)",
+  "actNames18FromStringArray": null,
+  "allStringArraysSizeGE8": [
+    {
+      "field": "SCENE_DEFS",
+      "declSize": 23,
+      "items": [
+        "镜面",
+        "镜面",
+        "镜面",
+        "镜面",
+        "镜面",
+        "镜面",
+        "镜面",
+        "镜面",
+        "镜面",
+        "镜面",
+        "镜面",
+        "镜面"
+      ]
+    },
+    {
+      "field": null,
+      "declSize": 8,
+      "items": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "field": null,
+      "declSize": 8,
+      "items": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "field": null,
+      "declSize": 8,
+      "items": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "field": null,
+      "declSize": 8,
+      "items": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "field": null,
+      "declSize": 8,
+      "items": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "field": null,
+      "declSize": 8,
+      "items": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "field": null,
+      "declSize": 8,
+      "items": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "field": null,
+      "declSize": 8,
+      "items": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "field": null,
+      "declSize": 8,
+      "items": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "field": null,
+      "declSize": 8,
+      "items": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "cabinCutawayNote": "See report setCabinCutaway strings & cabinHiddenEnts population",
+  "introCueFields": [
+    ".field final kind:Ljava/lang/String;",
+    ".field final t:F",
+    ".field final val:Ljava/lang/String;"
+  ],
+  "applyActSupportedKeys17": [
+    "welcome",
+    "trunk-close",
+    "brake",
+    "lock",
+    "off",
+    "low",
+    "drl",
+    "unlock",
+    "win-vent",
+    "win-open",
+    "hazard",
+    "roof-open",
+    "door-open",
+    "trunk-open",
+    "door-close",
+    "win-close",
+    "roof-close"
+  ],
+  "applyActNodeTargets": [
+    "Trunk_Body",
+    "Door_RB",
+    "Door_LB",
+    "Door_RF",
+    "Door_LF",
+    "Roof_Sunroof"
+  ],
+  "applyActBodyOpenKeys": {
+    "trunk": "trunk",
+    "sunroof": "sunroof",
+    "door": "door",
+    "Roof_Sunroof": "sunroof"
+  },
+  "applyActResetDelaysMs": [
+    0,
+    1900,
+    4600,
+    6000
+  ],
+  "introCueCtors": [
+    ".method constructor <init>(FLjava/lang/String;Ljava/lang/String;)V"
+  ],
+  "hideSetInitStrings": [
+    "three"
+  ],
+  "cabinKeepEntitySubstrings11": [
+    "FrontSeat01_Cloth",
+    "FrontSeat02_Cloth",
+    "RearSeat_Cloth",
+    "FrontSeat",
+    "ChromePlastic",
+    "RearSeat",
+    "Body_Leather",
+    "Body_ChromePlastic_Internal",
+    "SteeringWheel",
+    "Body_Int",
+    "Body_CenterConsole"
+  ],
+  "cabinLayerMaskRule": "setCabinCutaway(true): for each renderable entity, if hidden -> RenderableManager.setLayerMask(inst, 0xff, 0), add to cabinHiddenEnts. setCabinCutaway(false): for entities in cabinHiddenEnts restore setLayerMask(inst, 0xff, 1) (Body_Plate prefix handled).",
+  "introCueSchema": {
+    "fieldOrderInClass": [
+      "kind:String",
+      "t:float",
+      "val:String"
+    ],
+    "ctor": "<init>(F t, String kind, String val) -- verify exact iput order in report",
+    "meaning": "t = trigger time in seconds; kind = cue type (e.g. 'mode'); val = target value (e.g. light mode)"
+  },
+  "intros9ExactClean": [
+    {
+      "key": "blackout",
+      "durSec": 6.4,
+      "paramF2": 0,
+      "camKeysDurArg": 6.4,
+      "camInputKeyRows": [
+        [
+          4.55,
+          0.0,
+          0.55,
+          0.55,
+          40.0
+        ],
+        [
+          4.05,
+          1.2,
+          0.98,
+          0.66,
+          36.0
+        ],
+        [
+          4.3,
+          2.7,
+          1.72,
+          0.74,
+          34.0
+        ]
+      ],
+      "group2": [
+        {
+          "floatArray": [
+            null,
+            null
+          ]
+        },
+        {
+          "floatArray": [
+            null,
+            null
+          ]
+        },
+        {
+          "floatArray": [
+            null,
+            null
+          ]
+        }
+      ],
+      "group3": [
+        {
+          "floatArray": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "lightCues": [
+        {
+          "t": 0,
+          "kind": "mode",
+          "val": "off"
+        },
+        {
+          "t": 0.85,
+          "kind": "mode",
+          "val": "drl"
+        },
+        {
+          "t": 2.45,
+          "kind": "mode",
+          "val": "welcome"
+        },
+        {
+          "t": 5.15,
+          "kind": "mode",
+          "val": "drl"
+        }
+      ],
+      "rawInitSmaliCompact": [
+        "const/16 v0, 0xb",
+        "new-array v1, v0, [Ljava/lang/String;",
+        "const-string v2, \"original\"",
+        "const/4 v3, 0x0",
+        "aput-object v2, v1, v3",
+        "const-string v2, \"qinglv\"",
+        "const/4 v4, 0x1",
+        "aput-object v2, v1, v4",
+        "const-string v2, \"bluegray\"",
+        "const/4 v5, 0x2",
+        "aput-object v2, v1, v5",
+        "const-string v2, \"black\"",
+        "const/4 v6, 0x3",
+        "aput-object v2, v1, v6",
+        "const-string v2, \"space\"",
+        "const/4 v7, 0x4",
+        "aput-object v2, v1, v7",
+        "const-string v2, \"tianshan\"",
+        "const/4 v8, 0x5",
+        "aput-object v2, v1, v8",
+        "const-string v2, \"blackpurple\"",
+        "const/4 v9, 0x6",
+        "aput-object v2, v1, v9",
+        "const-string v2, \"whitepurple\"",
+        "const/4 v10, 0x7",
+        "aput-object v2, v1, v10",
+        "const-string v2, \"blackwhite\"",
+        "const/16 v11, 0x8",
+        "aput-object v2, v1, v11",
+        "const-string v2, \"mocha\"",
+        "const/16 v12, 0x9",
+        "aput-object v2, v1, v12",
+        "const-string v2, \"wine\"",
+        "const/16 v13, 0xa",
+        "aput-object v2, v1, v13",
+        "sput-object v1, Lcom/doubao/carlight/Car3dView;->INTERIOR_KEYS:[Ljava/lang/String;",
+        "new-array v1, v6, [F",
+        "fill-array-data v1, :array_0",
+        "sput-object v1, Lcom/doubao/carlight/Car3dView;->DARK_BG:[F",
+        "new-array v1, v6, [F",
+        "fill-array-data v1, :array_1",
+        "sput-object v1, Lcom/doubao/carlight/Car3dView;->LITE_BG:[F",
+        "new-array v1, v7, [F",
+        "fill-array-data v1, :array_2",
+        "sput-object v1, Lcom/doubao/carlight/Car3dView;->SSAA_STEPS:[F",
+        "new-array v1, v6, [Ljava/lang/String;",
+        "const-string v2, \"\\u8f7b\"",
+        "aput-object v2, v1, v3",
+        "const-string v2, \"\\u91cd\"",
+        "aput-object v2, v1, v4",
+        "const-string v2, \"\\u5173\"",
+        "aput-object v2, v1, v5",
+        "sput-object v1, Lcom/doubao/carlight/Car3dView;->AO_MODE_LABELS:[Ljava/lang/String;",
+        "new-array v1, v6, [Ljava/lang/String;",
+        "const-string v2, \"\\u51fa\\u5382\\u7070\"",
+        "aput-object v2, v1, v3",
+        "const-string v2, \"\\u4eae\\u94f6\"",
+        "aput-object v2, v1, v4",
+        "const-string v2, \"\\u955c\\u9762\"",
+        "aput-object v2, v1, v5",
+        "sput-object v1, Lcom/doubao/carlight/Car3dView;->CHROME_MODE_LABELS:[Ljava/lang/String;",
+        "new-array v1, v7, [F",
+        "fill-array-data v1, :array_3",
+        "sput-object v1, Lcom/doubao/carlight/Car3dView;->TAIL_STEPS:[F",
+        "new-array v1, v6, [F",
+        "fill-array-data v1, :array_4",
+        "new-array v2, v6, [F",
+        "fill-array-data v2, :array_5",
+        "filled-new-array {v1, v2}, [[F",
+        "move-result-object v1",
+        "sput-object v1, Lcom/doubao/carlight/Car3dView;->HEAD_LAMP_GLB:[[F",
+        "const/16 v1, 0x17",
+        "new-array v1, v1, [Ljava/lang/String;",
+        "const-string v2, \"studio|\\u6668\\u6e56|2a3140|9a9493|0.85|0.05|0.46|ffe3c6|1.12|7.5|6.5|-8|9cb8d8|0.42|-7|5|8|0.12|0.96\"",
+        "aput-object v2, v1, v3",
+        "const-string v2, \"whitebox|\\u7070\\u51dd|121926|323c4c|0.64|0.10|0.56|d6e1f5|0.86|6.2|9.4|-1.2|8ba3cc|0.46|-6.0|2.8|4.4|0.04|1.02\"",
+        "aput-object v2, v1, v4",
+        "const-string v2, \"lightcrack|\\u5149\\u7f1d|030303|08090a|0.22|0.22|0.26|ffd6a0|0.30|0|3.0|-7.2|9fb2d0|0.45|0|2.2|6.0|0.20|0.94\"",
+        "aput-object v2, v1, v5",
+        "const-string v2, \"redwall|\\u7ea2\\u5899|cfe1ef|63666b|0.95|0.02|0.38|ffe8ce|1.50|-14.5|8.4|7.8|b7cde8|0.50|11|5.2|-9|0.08|1.00\"",
+        "aput-object v2, v1, v6",
+        "const-string v2, \"dayCoast|\\u65e5\\u00b7\\u6d77\\u5cb8|dcebf2|ffffff|0.82|0.05|0.30|fff1d2|0.75|-12|9|6|8ec4ef|0.24|10|5|-8|0.10|0.84\"",
+        "aput-object v2, v1, v7",
+        "const-string v2, \"dayCity|\\u65e5\\u00b7\\u57ce\\u5e02|dfe9ef|d8dfe4|0.72|0.08|0.40|ffffff|1.48|-8|12|5|aac4ff|0.48|9|5|-9|0.04|0.99\"",
+        "aput-object v2, v1, v8",
+        "const-string v2, \"dayForest|\\u65e5\\u00b7\\u5c71\\u91ce|dde6cf|ffffff|0.95|0.02|0.28|ffe5b0|0.72|-9|10|8|9fc4d4|0.22|8|4|-10|0.04|0.84\"",
+        "aput-object v2, v1, v9",
+        "const-string v2, \"nightNeon|\\u591c\\u00b7\\u9713\\u8679|0a0714|181524|0.24|0.52|0.68|6a78c8|0.85|-7|8|6|ff3aa0|1.35|7|4|-7|0.55|1.08\"",
+        "aput-object v2, v1, v10",
+        "const-string v2, \"nightStars|\\u591c\\u00b7\\u661f\\u7a7a|050a16|6c6a66|0.72|0.06|0.50|c4d8ff|2.1|-6|9|-8|718cff|0.80|7|4|8|0.00|1.05\"",
+        "aput-object v2, v1, v11",
+        "const-string v2, \"nightGarage|\\u591c\\u00b7\\u8f66\\u5e93|08090d|1e2128|0.75|0.06|0.15|fff1da|0.68|0|9|0|8ea6d8|0.28|0|3|-12|0.00|0.88\"",
+        "aput-object v2, v1, v12",
+        "const-string v2, \"nightTop|\\u591c\\u00b7\\u9876\\u5149|0a2f27|0d1114|0.72|0.06|0.40|eaf4ff|3.0|0.5|8|0.8|35b4ac|0.45|7|4|-9|0.00|1.05\"",
+        "aput-object v2, v1, v13",
+        "const-string v2, \"trackDusk|\\u7ad6\\u7248\\u00b7\\u8d5b\\u9053|120405|050508|0.98|0.00|0.00|d6e4ff|1.7|9|6.5|11|ff5a22|1.25|-7|3.2|-13|0.25|1.04\"",
+        "aput-object v2, v1, v0",
+        "const/16 v2, 0xc",
+        "const-string v14, \"gradPearl|\\u6e10\\u00b7\\u6708\\u767d|f4eee4|f3ece2|0.95|0.00|0.16|fff4e6|0.74|-7|9|7|c9dcff|0.30|6|5|-9|0.10|0.85\"",
+        "aput-object v14, v1, v2",
+        "const/16 v2, 0xd",
+        "const-string v14, \"gradDeep|\\u6e10\\u00b7\\u6df1\\u6d77|0d3443|0d3443|0.75|0.05|0.52|bfe2ff|1.80|-7|8|7|4fd8ff|1.40|7|3|-8|0.35|1.00\"",
+        "aput-object v14, v1, v2",
+        "const/16 v2, 0xe",
+        "const-string v14, \"gradDusk|\\u6e10\\u00b7\\u66ae\\u7802|e8d5c3|e8d5c3|0.90|0.00|0.14|ffd5ae|0.82|-8|7|6|9fc4dd|0.32|8|5|-9|0.10|0.86\"",
+        "aput-object v14, v1, v2",
+        "const/16 v2, 0xf",
+        "const-string v14, \"gradFrost|\\u6e10\\u00b7\\u971c\\u9752|eef6f5|e9f2f1|0.94|0.00|0.15|f4f9ff|0.68|-7|9|7|d8f2ff|0.28|6|5|-9|0.08|0.84\"",
+        "aput-object v14, v1, v2",
+        "const/16 v2, 0x10",
+        "const-string v14, \"gradMilk|\\u6e10\\u00b7\\u5976\\u674f|fbf3ea|f3e9dd|0.94|0.00|0.14|fff0dc|0.70|-8|8|6|cfe0ff|0.28|8|5|-9|0.08|0.84\"",
+        "aput-object v14, v1, v2",
+        "const/16 v2, 0x11",
+        "const-string v14, \"gradGraph|\\u6e10\\u00b7\\u96fe\\u7070|c6cccf|bfc6ca|0.92|0.02|0.18|f2f7ff|0.72|-7|8|7|cfe3ff|0.30|7|4|-8|0.08|0.86\"",
+        "aput-object v14, v1, v2",
+        "const/16 v2, 0x12",
+        "const-string v14, \"ctrlBody|\\u8f66\\u8eab|050912|0a1320|0.94|0.00|0.44|bfd4ff|1.08|7.2|14.0|8.2|b4c8e0|0.28|-8|5|-9|0.00|0.88\"",
+        "aput-object v14, v1, v2",
+        "const/16 v2, 0x13",
+        "const-string v14, \"ctrlCabin|\\u5ea7\\u8231|070a12|070a12|0.95|0.00|0.64|eef4ff|1.17|0.74|9.0|1.04|9ab8e8|0.52|-5|6|-5|0.00|1.06\"",
+        "aput-object v14, v1, v2",
+        "const/16 v2, 0x14",
+        "const-string v14, \"skywhite|\\u6674\\u7a7a\\u767d\\u5883|c6e0ef|dbeaf3|0.14|0.42|0.44|ffffff|1.18|-7.5|10.5|6.2|a9d4ff|0.44|8.2|5.0|-8.0|0.04|0.99\"",
+        "aput-object v14, v1, v2",
+        "const/16 v2, 0x15",
+        "const-string v14, \"nightLake|\\u591c\\u00b7\\u661f\\u6cb3|010207|17130f|0.86|0.00|0.35|c8dcff|0.68|-6.5|8.5|-5.0|7fa8e0|0.62|7.5|4.5|-8.0|0.06|1.02\"",
+        "aput-object v14, v1, v2",
+        "const/16 v2, 0x16",
+        "const-string v14, \"nightShadow|\\u591c\\u00b7\\u6697\\u5f71|232527|0b0c0f|0.30|0.08|0.55|eef4ff|0.86|1.8|10.5|-2.2|8a97b0|0.34|-6.0|4.8|5.5|0.02|1.00\"",
+        "aput-object v14, v1, v2",
+        "sput-object v1, Lcom/doubao/carlight/Car3dView;->SCENE_DEFS:[Ljava/lang/String;",
+        "const/16 v1, 0x11",
+        "new-array v1, v1, [[Ljava/lang/String;",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v14, \"#3f6a76\"",
+        "aput-object v14, v2, v3",
+        "const-string v14, \"\\u77f3\\u9752\"",
+        "aput-object v14, v2, v4",
+        "const-string v14, \"0\"",
+        "aput-object v14, v2, v5",
+        "aput-object v2, v1, v3",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#e8eaea\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u51b0\\u6676\\u767d\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "aput-object v2, v1, v4",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#16171a\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u739b\\u7459\\u9ed1\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "aput-object v2, v1, v5",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#0d0e10\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u58a8\\u7389\\u9ed1\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "aput-object v2, v1, v6",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#8b8f94\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u82cd\\u7a79\\u7070\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "aput-object v2, v1, v7",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#4b4f57\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u7384\\u6b66\\u7070\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "aput-object v2, v1, v8",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#c9ccce\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u6781\\u5149\\u94f6\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "aput-object v2, v1, v9",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#86a8a4\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u5929\\u9752\\u91c9\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "aput-object v2, v1, v10",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#8e1f24\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u9a6c\\u5c14\\u65af\\u7ea2\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "aput-object v2, v1, v11",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#5d7d6d\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u91c7\\u9752\\u8272\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "aput-object v2, v1, v12",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#436e5c\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u77f3\\u7eff\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "aput-object v2, v1, v13",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#63666a\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u78e8\\u7802\\u7070\"",
+        "aput-object v15, v2, v4",
+        "const-string v15, \"1\"",
+        "aput-object v15, v2, v5",
+        "aput-object v2, v1, v0",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#8a7e97\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u900d\\u9065\\u7d2b\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "const/16 v15, 0xc",
+        "aput-object v2, v1, v15",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#a9b8ac\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u6708\\u7259\\u9752\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "const/16 v15, 0xd",
+        "aput-object v2, v1, v15",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#b0a2c3\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u6674\\u5c71\\u7d2b\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "const/16 v15, 0xe",
+        "aput-object v2, v1, v15",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#2b4c73\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u83ab\\u9ad8\\u84dd\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "const/16 v15, 0xf",
+        "aput-object v2, v1, v15",
+        "new-array v2, v6, [Ljava/lang/String;",
+        "const-string v15, \"#8fa9bd\"",
+        "aput-object v15, v2, v3",
+        "const-string v15, \"\\u827e\\u91cc\\u514b\\u84dd\"",
+        "aput-object v15, v2, v4",
+        "aput-object v14, v2, v5",
+        "const/16 v14, 0x10",
+        "aput-object v2, v1, v14",
+        "sput-object v1, Lcom/doubao/carlight/Car3dView;->PAINTS:[[Ljava/lang/String;",
+        "const/16 v8, 0x8",
+        "new-array v0, v0, [[Ljava/lang/String;",
+        "new-array v1, v8, [Ljava/lang/String;",
+        "const/16 v21, 0x0",
+        "const/16 v22, 0x1",
+        "const/16 v23, 0x2",
+        "const/16 v24, 0x3",
+        "const/16 v25, 0x4",
+        "const/16 v26, 0x5",
+        "const/16 v27, 0x6",
+        "const/16 v28, 0x7",
+        "const-string v2, \"\\u539f\\u5382\"",
+        "aput-object v2, v1, v21",
+        "const-string v2, \"#ffffff\"",
+        "aput-object v2, v1, v22",
+        "const-string v2, \"#ffffff\"",
+        "aput-object v2, v1, v23",
+        "const-string v2, \"#4a4d53\"",
+        "aput-object v2, v1, v24",
+        "const-string v2, \"#9aa9b8\"",
+        "aput-object v2, v1, v25",
+        "const-string v2, \"#b9c0c8\"",
+        "aput-object v2, v1, v26",
+        "const-string v2, \"#3f5a78\"",
+        "aput-object v2, v1, v27",
+        "const-string v2, \"\"",
+        "aput-object v2, v1, v28",
+        "const/16 v29, 0x0",
+        "aput-object v1, v0, v29",
+        "new-array v1, v8, [Ljava/lang/String;",
+        "const/16 v21, 0x0",
+        "const/16 v22, 0x1",
+        "const/16 v23, 0x2",
+        "const/16 v24, 0x3",
+        "const/16 v25, 0x4",
+        "const/16 v26, 0x5",
+        "const/16 v27, 0x6",
+        "const/16 v28, 0x7",
+        "const-string v2, \"\\u9752\\u7eff\\u9ed1\\u7070\"",
+        "aput-object v2, v1, v21",
+        "const-string v2, \"#24262a\"",
+        "aput-object v2, v1, v22",
+        "const-string v2, \"#888d95\"",
+        "aput-object v2, v1, v23",
+        "const-string v2, \"#4a4d52\"",
+        "aput-object v2, v1, v24",
+        "const-string v2, \"#767b82\"",
+        "aput-object v2, v1, v25",
+        "const-string v2, \"#1b1d20\"",
+        "aput-object v2, v1, v26",
+        "const-string v2, \"#1e2023\"",
+        "aput-object v2, v1, v27",
+        "const-string v2, \"\"",
+        "aput-object v2, v1, v28",
+        "const/16 v29, 0x1",
+        "aput-object v1, v0, v29",
+        "new-array v1, v8, [Ljava/lang/String;",
+        "const/16 v21, 0x0",
+        "const/16 v22, 0x1",
+        "const/16 v23, 0x2",
+        "const/16 v24, 0x3",
+        "const/16 v25, 0x4",
+        "const/16 v26, 0x5",
+        "const/16 v27, 0x6",
+        "const/16 v28, 0x7",
+        "const-string v2, \"\\u84dd\\u7070\"",
+        "aput-object v2, v1, v21",
+        "const-string v2, \"#2b3644\"",
+        "aput-object v2, v1, v22",
+        "const-string v2, \"#b8bcbe\"",
+        "aput-object v2, v1, v23",
+        "const-string v2, \"#35404f\"",
+        "aput-object v2, v1, v24",
+        "const-string v2, \"#7c8ea0\"",
+        "aput-object v2, v1, v25",
+        "const-string v2, \"#b6bcc4\"",
+        "aput-object v2, v1, v26",
+        "const-string v2, \"#26313f\"",
+        "aput-object v2, v1, v27",
+        "const-string v2, \"\"",
+        "aput-object v2, v1, v28",
+        "const/16 v29, 0x2",
+        "aput-object v1, v0, v29",
+        "new-array v1, v8, [Ljava/lang/String;",
+        "const/16 v21, 0x0",
+        "const/16 v22, 0x1",
+        "const/16 v23, 0x2",
+        "const/16 v24, 0x3",
+        "const/16 v25, 0x4",
+        "const/16 v26, 0x5",
+        "const/16 v27, 0x6",
+        "const/16 v28, 0x7",
+        "const-string v2, \"\\u9ed1\\u8272\"",
+        "aput-object v2, v1, v21",
+        "const-string v2, \"#2a2c30\"",
+        "aput-object v2, v1, v22",
+        "const-string v2, \"#33363a\"",
+        "aput-object v2, v1, v23",
+        "const-string v2, \"#24262a\"",
+        "aput-object v2, v1, v24",
+        "const-string v2, \"#2c2f33\"",
+        "aput-object v2, v1, v25",
+        "const-string v2, \"#1d1e21\"",
+        "aput-object v2, v1, v26",
+        "const-string v2, \"#1d1f22\"",
+        "aput-object v2, v1, v27",
+        "const-string v2, \"\"",
+        "aput-object v2, v1, v28",
+        "const/16 v29, 0x3",
+        "aput-object v1, v0, v29",
+        "new-array v1, v8, [Ljava/lang/String;",
+        "const/16 v21, 0x0",
+        "const/16 v22, 0x1",
+        "const/16 v23, 0x2",
+        "const/16 v24, 0x3",
+        "const/16 v25, 0x4",
+        "const/16 v26, 0x5",
+        "const/16 v27, 0x6",
+        "const/16 v28, 0x7",
+        "const-string v2, \"\\u65f6\\u7a7a\\u9ed1\"",
+        "aput-object v2, v1, v21",
+        "const-string v2, \"#24262a\"",
+        "aput-object v2, v1, v22",
+        "const-string v2, \"#2e3034\"",
+        "aput-object v2, v1, v23",
+        "const-string v2, \"#1f2124\"",
+        "aput-object v2, v1, v24",
+        "const-string v2, \"#25272a\"",
+        "aput-object v2, v1, v25",
+        "const-string v2, \"#191b1e\"",
+        "aput-object v2, v1, v26",
+        "const-string v2, \"#1a1c1f\"",
+        "aput-object v2, v1, v27",
+        "const-string v2, \"\"",
+        "aput-object v2, v1, v28",
+        "const/16 v29, 0x4",
+        "aput-object v1, v0, v29",
+        "new-array v1, v8, [Ljava/lang/String;",
+        "const/16 v21, 0x0",
+        "const/16 v22, 0x1",
+        "const/16 v23, 0x2",
+        "const/16 v24, 0x3",
+        "const/16 v25, 0x4",
+        "const/16 v26, 0x5",
+        "const/16 v27, 0x6",
+        "const/16 v28, 0x7",
+        "const-string v2, \"\\u5929\\u5c71\\u767d\"",
+        "aput-object v2, v1, v21",
+        "const-string v2, \"#e4dfd7\"",
+        "aput-object v2, v1, v22",
+        "const-string v2, \"#ece8e1\"",
+        "aput-object v2, v1, v23",
+        "const-string v2, \"#e6e0d6\"",
+        "aput-object v2, v1, v24",
+        "const-string v2, \"#e5e0d8\"",
+        "aput-object v2, v1, v25",
+        "const-string v2, \"#1b1c20\"",
+        "aput-object v2, v1, v26",
+        "const-string v2, \"#202226\"",
+        "aput-object v2, v1, v27",
+        "const-string v2, \"\"",
+        "aput-object v2, v1, v28",
+        "const/16 v29, 0x5",
+        "aput-object v1, v0, v29",
+        "new-array v1, v8, [Ljava/lang/String;",
+        "const/16 v21, 0x0",
+        "const/16 v22, 0x1",
+        "const/16 v23, 0x2",
+        "const/16 v24, 0x3",
+        "const/16 v25, 0x4",
+        "const/16 v26, 0x5",
+        "const/16 v27, 0x6",
+        "const/16 v28, 0x7",
+        "const-string v2, \"\\u9ed1\\u7d2b\"",
+        "aput-object v2, v1, v21",
+        "const-string v2, \"#26272b\"",
+        "aput-object v2, v1, v22",
+        "const-string v2, \"#382f44\"",
+        "aput-object v2, v1, v23",
+        "const-string v2, \"#222327\"",
+        "aput-object v2, v1, v24",
+        "const-string v2, \"#3a3147\"",
+        "aput-object v2, v1, v25",
+        "const-string v2, \"#d7d9dc\"",
+        "aput-object v2, v1, v26",
+        "const-string v2, \"#1c1e22\"",
+        "aput-object v2, v1, v27",
+        "const-string v2, \"\"",
+        "aput-object v2, v1, v28",
+        "const/16 v29, 0x6",
+        "aput-object v1, v0, v29",
+        "new-array v1, v8, [Ljava/lang/String;",
+        "const/16 v21, 0x0",
+        "const/16 v22, 0x1",
+        "const/16 v23, 0x2",
+        "const/16 v24, 0x3",
+        "const/16 v25, 0x4",
+        "const/16 v26, 0x5",
+        "const/16 v27, 0x6",
+        "const/16 v28, 0x7",
+        "const-string v2, \"\\u767d\\u7d2b\"",
+        "aput-object v2, v1, v21",
+        "const-string v2, \"#e6e1dc\"",
+        "aput-object v2, v1, v22",
+        "const-string v2, \"#d8cee8\"",
+        "aput-object v2, v1, v23",
+        "const-string v2, \"#ddd6e2\"",
+        "aput-object v2, v1, v24",
+        "const-string v2, \"#c9b8dd\"",
+        "aput-object v2, v1, v25",
+        "const-string v2, \"#d7d9de\"",
+        "aput-object v2, v1, v26",
+        "const-string v2, \"#1c1e23\"",
+        "aput-object v2, v1, v27",
+        "const-string v2, \"\"",
+        "aput-object v2, v1, v28",
+        "const/16 v29, 0x7",
+        "aput-object v1, v0, v29",
+        "new-array v1, v8, [Ljava/lang/String;",
+        "const/16 v21, 0x0",
+        "const/16 v22, 0x1",
+        "const/16 v23, 0x2",
+        "const/16 v24, 0x3",
+        "const/16 v25, 0x4",
+        "const/16 v26, 0x5",
+        "const/16 v27, 0x6",
+        "const/16 v28, 0x7",
+        "const-string v2, \"\\u9ed1\\u767d\"",
+        "aput-object v2, v1, v21",
+        "const-string v2, \"#e5e2dc\"",
+        "aput-object v2, v1, v22",
+        "const-string v2, \"#2c2e31\"",
+        "aput-object v2, v1, v23",
+        "const-string v2, \"#232529\"",
+        "aput-object v2, v1, v24",
+        "const-string v2, \"#d4d1cb\"",
+        "aput-object v2, v1, v25",
+        "const-string v2, \"#1b1d20\"",
+        "aput-object v2, v1, v26",
+        "const-string v2, \"#1c1e21\"",
+        "aput-object v2, v1, v27",
+        "const-string v2, \"\"",
+        "aput-object v2, v1, v28",
+        "const/16 v29, 0x8",
+        "aput-object v1, v0, v29",
+        "new-array v1, v8, [Ljava/lang/String;",
+        "const/16 v21, 0x0",
+        "const/16 v22, 0x1",
+        "const/16 v23, 0x2",
+        "const/16 v24, 0x3",
+        "const/16 v25, 0x4",
+        "const/16 v26, 0x5",
+        "const/16 v27, 0x6",
+        "const/16 v28, 0x7",
+        "const-string v2, \"\\u6469\\u5361\\u68d5\"",
+        "aput-object v2, v1, v21",
+        "const-string v2, \"#6d4a36\"",
+        "aput-object v2, v1, v22",
+        "const-string v2, \"#825a43\"",
+        "aput-object v2, v1, v23",
+        "const-string v2, \"#3a2c24\"",
+        "aput-object v2, v1, v24",
+        "const-string v2, \"#6a4b38\"",
+        "aput-object v2, v1, v25",
+        "const-string v2, \"#211c19\"",
+        "aput-object v2, v1, v26",
+        "const-string v2, \"#241c18\"",
+        "aput-object v2, v1, v27",
+        "const-string v2, \"\"",
+        "aput-object v2, v1, v28",
+        "const/16 v29, 0x9",
+        "aput-object v1, v0, v29",
+        "new-array v1, v8, [Ljava/lang/String;",
+        "const/16 v21, 0x0",
+        "const/16 v22, 0x1",
+        "const/16 v23, 0x2",
+        "const/16 v24, 0x3",
+        "const/16 v25, 0x4",
+        "const/16 v26, 0x5",
+        "const/16 v27, 0x6",
+        "const/16 v28, 0x7",
+        "const-string v2, \"\\u9152\\u7ea2\"",
+        "aput-object v2, v1, v21",
+        "const-string v2, \"#622a34\"",
+        "aput-object v2, v1, v22",
+        "const-string v2, \"#74313c\"",
+        "aput-object v2, v1, v23",
+        "const-string v2, \"#2d1b21\"",
+        "aput-object v2, v1, v24",
+        "const-string v2, \"#5f2732\"",
+        "aput-object v2, v1, v25",
+        "const-string v2, \"#1e181b\"",
+        "aput-object v2, v1, v26",
+        "const-string v2, \"#21161a\"",
+        "aput-object v2, v1, v27",
+        "const-string v2, \"\"",
+        "aput-object v2, v1, v28",
+        "const/16 v29, 0xa",
+        "aput-object v1, v0, v29",
+        "sput-object v0, Lcom/doubao/carlight/Car3dView;->INTERIOR_SCHEMES:[[Ljava/lang/String;",
+        "const/4 v8, 0x5",
+        "new-instance v0, Ljava/util/HashMap;",
+        "invoke-direct {v0}, Ljava/util/HashMap;-><init>()V",
+        "sput-object v0, Lcom/doubao/carlight/Car3dView;->VIEWS:Ljava/util/Map;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_6",
+        "const-string v2, \"three\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_7",
+        "const-string v2, \"front30\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_8",
+        "const-string v2, \"front60\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_9",
+        "const-string v2, \"front34\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_a",
+        "const-string v2, \"side\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_b",
+        "const-string v2, \"rear60\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_c",
+        "const-string v2, \"rear34\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_d",
+        "const-string v2, \"rear\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_e",
+        "const-string v2, \"top\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_f",
+        "const-string v2, \"low\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_10",
+        "const-string v2, \"nose\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-instance v0, Ljava/util/HashMap;",
+        "invoke-direct {v0}, Ljava/util/HashMap;-><init>()V",
+        "sput-object v0, Lcom/doubao/carlight/Car3dView;->bodyOpen:Ljava/util/Map;",
+        "new-instance v0, Ljava/util/LinkedHashMap;",
+        "invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V",
+        "sput-object v0, Lcom/doubao/carlight/Car3dView;->INTROS:Ljava/util/Map;",
+        "new-instance v13, Lcom/doubao/carlight/Car3dView$IntroSpec;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_11",
+        "new-array v2, v8, [F",
+        "fill-array-data v2, :array_12",
+        "new-array v9, v8, [F",
+        "fill-array-data v9, :array_13",
+        "filled-new-array {v1, v2, v9}, [[F",
+        "move-result-object v1",
+        "const v2, 0x40cccccd    # 6.4f",
+        "invoke-static {v2, v1}, Lcom/doubao/carlight/Car3dView;->camKeys(F[[F)[[F",
+        "move-result-object v16",
+        "new-array v1, v5, [F",
+        "fill-array-data v1, :array_14",
+        "new-array v2, v5, [F",
+        "fill-array-data v2, :array_15",
+        "new-array v9, v5, [F",
+        "fill-array-data v9, :array_16",
+        "filled-new-array {v1, v2, v9}, [[F",
+        "move-result-object v17",
+        "new-array v1, v7, [F",
+        "fill-array-data v1, :array_17",
+        "filled-new-array {v1}, [[F",
+        "move-result-object v18",
+        "const/4 v1, 0x0",
+        "invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v19",
+        "const v1, 0x3f59999a    # 0.85f",
+        "invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v22",
+        "const v1, 0x401ccccd    # 2.45f",
+        "invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v25",
+        "const v1, 0x40a4cccd    # 5.15f",
+        "invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v28",
+        "const-string v29, \"mode\"",
+        "const-string v30, \"drl\"",
+        "const-string v20, \"mode\"",
+        "const-string v21, \"off\"",
+        "const-string v23, \"mode\"",
+        "const-string v24, \"drl\"",
+        "const-string v26, \"mode\"",
+        "const-string v27, \"welcome\"",
+        "filled-new-array/range {v19 .. v30}, [Ljava/lang/Object;",
+        "move-result-object v1",
+        "move-object/from16 v2, v19",
+        "invoke-static {v1}, Lcom/doubao/carlight/Car3dView;->cues([Ljava/lang/Object;)[Lcom/doubao/carlight/Car3dView$IntroCue;",
+        "move-result-object v19",
+        "const v14, 0x40cccccd    # 6.4f",
+        "const/4 v15, 0x0"
+      ]
+    },
+    {
+      "key": "orbit",
+      "durSec": 7.2,
+      "paramF2": 0,
+      "camKeysDurArg": 7.2,
+      "camInputKeyRows": [
+        [
+          -3.9,
+          3.4,
+          1.45,
+          0.78,
+          34.0
+        ],
+        [
+          0.2,
+          5.6,
+          1.08,
+          0.7,
+          32.0
+        ],
+        [
+          4.3,
+          2.7,
+          1.72,
+          0.74,
+          34.0
+        ]
+      ],
+      "group2": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "group3": [
+        {
+          "floatArray": []
+        }
+      ],
+      "lightCues": [
+        {
+          "t": 0.0,
+          "kind": "mode",
+          "val": "off"
+        },
+        {
+          "t": 1.15,
+          "kind": "mode",
+          "val": "unlock"
+        },
+        {
+          "t": 4.85,
+          "kind": "mode",
+          "val": "drl"
+        }
+      ],
+      "rawInitSmaliCompact": [
+        "const-string v1, \"blackout\"",
+        "invoke-interface {v0, v1, v13}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-instance v14, Lcom/doubao/carlight/Car3dView$IntroSpec;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_18",
+        "new-array v9, v8, [F",
+        "fill-array-data v9, :array_19",
+        "new-array v10, v8, [F",
+        "fill-array-data v10, :array_1a",
+        "filled-new-array {v1, v9, v10}, [[F",
+        "move-result-object v1",
+        "const v9, 0x40e66666    # 7.2f",
+        "invoke-static {v9, v1}, Lcom/doubao/carlight/Car3dView;->camKeys(F[[F)[[F",
+        "move-result-object v17",
+        "new-array v1, v5, [F",
+        "fill-array-data v1, :array_1b",
+        "new-array v9, v5, [F",
+        "fill-array-data v9, :array_1c",
+        "filled-new-array {v1, v9}, [[F",
+        "move-result-object v18",
+        "new-array v1, v7, [F",
+        "fill-array-data v1, :array_1d",
+        "filled-new-array {v1}, [[F",
+        "move-result-object v1",
+        "const v9, 0x3f933333    # 1.15f",
+        "invoke-static {v9}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v22",
+        "const v9, 0x409b3333    # 4.85f",
+        "invoke-static {v9}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v25",
+        "const-string v26, \"mode\"",
+        "const-string v27, \"drl\"",
+        "const-string v20, \"mode\"",
+        "const-string v21, \"off\"",
+        "const-string v23, \"mode\"",
+        "const-string v24, \"unlock\"",
+        "move-object/from16 v19, v2",
+        "filled-new-array/range {v19 .. v27}, [Ljava/lang/Object;",
+        "move-result-object v2",
+        "move-object/from16 v9, v19",
+        "invoke-static {v2}, Lcom/doubao/carlight/Car3dView;->cues([Ljava/lang/Object;)[Lcom/doubao/carlight/Car3dView$IntroCue;",
+        "move-result-object v20",
+        "const v15, 0x40e66666    # 7.2f",
+        "const/16 v16, 0x0",
+        "move-object/from16 v19, v1"
+      ]
+    },
+    {
+      "key": "welcome",
+      "durSec": 7.4,
+      "paramF2": 0,
+      "camKeysDurArg": 7.4,
+      "camInputKeyRows": [
+        [
+          0.18,
+          0.0,
+          6.4,
+          0.5,
+          46.0
+        ],
+        [
+          2.4,
+          2.4,
+          2.3,
+          0.65,
+          38.0
+        ],
+        [
+          4.3,
+          2.7,
+          1.72,
+          0.74,
+          34.0
+        ]
+      ],
+      "group2": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "group3": [
+        {
+          "floatArray": []
+        }
+      ],
+      "lightCues": [
+        {
+          "t": 0.0,
+          "kind": "mode",
+          "val": "off"
+        },
+        {
+          "t": 0.85,
+          "kind": "mode",
+          "val": "unlock"
+        },
+        {
+          "t": 4.9,
+          "kind": "mode",
+          "val": "drl"
+        }
+      ],
+      "rawInitSmaliCompact": [
+        "const-string v1, \"orbit\"",
+        "invoke-interface {v0, v1, v14}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-instance v15, Lcom/doubao/carlight/Car3dView$IntroSpec;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_1e",
+        "new-array v2, v8, [F",
+        "fill-array-data v2, :array_1f",
+        "new-array v10, v8, [F",
+        "fill-array-data v10, :array_20",
+        "filled-new-array {v1, v2, v10}, [[F",
+        "move-result-object v1",
+        "const v2, 0x40eccccd    # 7.4f",
+        "invoke-static {v2, v1}, Lcom/doubao/carlight/Car3dView;->camKeys(F[[F)[[F",
+        "move-result-object v18",
+        "new-array v1, v5, [F",
+        "fill-array-data v1, :array_21",
+        "new-array v2, v5, [F",
+        "fill-array-data v2, :array_22",
+        "new-array v10, v5, [F",
+        "fill-array-data v10, :array_23",
+        "filled-new-array {v1, v2, v10}, [[F",
+        "move-result-object v1",
+        "new-array v2, v7, [F",
+        "fill-array-data v2, :array_24",
+        "filled-new-array {v2}, [[F",
+        "move-result-object v2",
+        "const v10, 0x3f59999a    # 0.85f",
+        "invoke-static {v10}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v22",
+        "const v10, 0x409ccccd    # 4.9f",
+        "invoke-static {v10}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v25",
+        "const-string v26, \"mode\"",
+        "const-string v27, \"drl\"",
+        "const-string v20, \"mode\"",
+        "const-string v21, \"off\"",
+        "const-string v23, \"mode\"",
+        "const-string v24, \"unlock\"",
+        "move-object/from16 v19, v9",
+        "filled-new-array/range {v19 .. v27}, [Ljava/lang/Object;",
+        "move-result-object v9",
+        "move-object/from16 v10, v19",
+        "invoke-static {v9}, Lcom/doubao/carlight/Car3dView;->cues([Ljava/lang/Object;)[Lcom/doubao/carlight/Car3dView$IntroCue;",
+        "move-result-object v21",
+        "const v16, 0x40eccccd    # 7.4f",
+        "const/16 v17, 0x0",
+        "move-object/from16 v19, v1",
+        "move-object/from16 v20, v2"
+      ]
+    },
+    {
+      "key": "straight",
+      "durSec": 8.8,
+      "paramF2": 0.55,
+      "camKeysDurArg": 8.8,
+      "camInputKeyRows": [
+        [
+          0.6,
+          6.6,
+          1.5,
+          0.74,
+          38.0
+        ],
+        [
+          0.2,
+          6.2,
+          1.45,
+          0.74,
+          37.0
+        ]
+      ],
+      "group2": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "group3": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "lightCues": [
+        {
+          "t": 0.0,
+          "kind": "mode",
+          "val": "low"
+        },
+        {
+          "t": 3.5,
+          "kind": "mode",
+          "val": "unlock"
+        },
+        {
+          "t": 5.3,
+          "kind": "mode",
+          "val": "low"
+        },
+        {
+          "t": 8.6,
+          "kind": "mode",
+          "val": "drl"
+        }
+      ],
+      "rawInitSmaliCompact": [
+        "const-string v1, \"welcome\"",
+        "invoke-interface {v0, v1, v15}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-instance v16, Lcom/doubao/carlight/Car3dView$IntroSpec;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_25",
+        "new-array v2, v8, [F",
+        "fill-array-data v2, :array_26",
+        "filled-new-array {v1, v2}, [[F",
+        "move-result-object v1",
+        "const v2, 0x410ccccd    # 8.8f",
+        "invoke-static {v2, v1}, Lcom/doubao/carlight/Car3dView;->camKeys(F[[F)[[F",
+        "move-result-object v1",
+        "new-array v2, v5, [F",
+        "fill-array-data v2, :array_27",
+        "new-array v9, v5, [F",
+        "fill-array-data v9, :array_28",
+        "new-array v11, v5, [F",
+        "fill-array-data v11, :array_29",
+        "new-array v13, v5, [F",
+        "fill-array-data v13, :array_2a",
+        "filled-new-array {v2, v9, v11, v13}, [[F",
+        "move-result-object v2",
+        "new-array v9, v7, [F",
+        "fill-array-data v9, :array_2b",
+        "new-array v11, v7, [F",
+        "fill-array-data v11, :array_2c",
+        "new-array v13, v7, [F",
+        "fill-array-data v13, :array_2d",
+        "new-array v14, v7, [F",
+        "fill-array-data v14, :array_2e",
+        "filled-new-array {v9, v11, v13, v14}, [[F",
+        "move-result-object v9",
+        "const/high16 v11, 0x40600000    # 3.5f",
+        "invoke-static {v11}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v22",
+        "const v11, 0x40a9999a    # 5.3f",
+        "invoke-static {v11}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v25",
+        "const v11, 0x4109999a    # 8.6f",
+        "invoke-static {v11}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v28",
+        "const-string v29, \"mode\"",
+        "const-string v30, \"drl\"",
+        "const-string v20, \"mode\"",
+        "const-string v21, \"low\"",
+        "const-string v23, \"mode\"",
+        "const-string v24, \"unlock\"",
+        "const-string v26, \"mode\"",
+        "const-string v27, \"low\"",
+        "move-object/from16 v19, v10",
+        "filled-new-array/range {v19 .. v30}, [Ljava/lang/Object;",
+        "move-result-object v10",
+        "move-object/from16 v11, v19",
+        "invoke-static {v10}, Lcom/doubao/carlight/Car3dView;->cues([Ljava/lang/Object;)[Lcom/doubao/carlight/Car3dView$IntroCue;",
+        "move-result-object v22",
+        "const v17, 0x410ccccd    # 8.8f",
+        "const v18, 0x3f0ccccd    # 0.55f",
+        "move-object/from16 v19, v1",
+        "move-object/from16 v20, v2",
+        "move-object/from16 v21, v9"
+      ]
+    },
+    {
+      "key": "diagonal",
+      "durSec": 9.0,
+      "paramF2": 0.6,
+      "camKeysDurArg": 9.0,
+      "camInputKeyRows": [
+        [
+          3.0,
+          6.0,
+          1.65,
+          0.72,
+          37.0
+        ],
+        [
+          2.4,
+          5.6,
+          1.55,
+          0.72,
+          36.0
+        ]
+      ],
+      "group2": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "group3": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "lightCues": [
+        {
+          "t": 0.0,
+          "kind": "mode",
+          "val": "drl"
+        },
+        {
+          "t": 3.7,
+          "kind": "mode",
+          "val": "welcome"
+        },
+        {
+          "t": 5.5,
+          "kind": "mode",
+          "val": "low"
+        },
+        {
+          "t": 8.9,
+          "kind": "mode",
+          "val": "drl"
+        }
+      ],
+      "rawInitSmaliCompact": [
+        "move-object/from16 v1, v16",
+        "const-string v2, \"straight\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-instance v13, Lcom/doubao/carlight/Car3dView$IntroSpec;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_2f",
+        "new-array v2, v8, [F",
+        "fill-array-data v2, :array_30",
+        "filled-new-array {v1, v2}, [[F",
+        "move-result-object v1",
+        "const/high16 v2, 0x41100000    # 9.0f",
+        "invoke-static {v2, v1}, Lcom/doubao/carlight/Car3dView;->camKeys(F[[F)[[F",
+        "move-result-object v16",
+        "new-array v1, v5, [F",
+        "fill-array-data v1, :array_31",
+        "new-array v2, v5, [F",
+        "fill-array-data v2, :array_32",
+        "new-array v9, v5, [F",
+        "fill-array-data v9, :array_33",
+        "new-array v10, v5, [F",
+        "fill-array-data v10, :array_34",
+        "filled-new-array {v1, v2, v9, v10}, [[F",
+        "move-result-object v17",
+        "new-array v1, v7, [F",
+        "fill-array-data v1, :array_35",
+        "new-array v2, v7, [F",
+        "fill-array-data v2, :array_36",
+        "new-array v9, v7, [F",
+        "fill-array-data v9, :array_37",
+        "new-array v10, v7, [F",
+        "fill-array-data v10, :array_38",
+        "filled-new-array {v1, v2, v9, v10}, [[F",
+        "move-result-object v18",
+        "const v1, 0x406ccccd    # 3.7f",
+        "invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v22",
+        "const/high16 v1, 0x40b00000    # 5.5f",
+        "invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v25",
+        "const v1, 0x410e6666    # 8.9f",
+        "invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v28",
+        "const-string v29, \"mode\"",
+        "const-string v30, \"drl\"",
+        "const-string v20, \"mode\"",
+        "const-string v21, \"drl\"",
+        "const-string v23, \"mode\"",
+        "const-string v24, \"welcome\"",
+        "const-string v26, \"mode\"",
+        "const-string v27, \"low\"",
+        "move-object/from16 v19, v11",
+        "filled-new-array/range {v19 .. v30}, [Ljava/lang/Object;",
+        "move-result-object v1",
+        "move-object/from16 v2, v19",
+        "invoke-static {v1}, Lcom/doubao/carlight/Car3dView;->cues([Ljava/lang/Object;)[Lcom/doubao/carlight/Car3dView$IntroCue;",
+        "move-result-object v19",
+        "const/high16 v14, 0x41100000    # 9.0f",
+        "const v15, 0x3f19999a    # 0.6f"
+      ]
+    },
+    {
+      "key": "arc",
+      "durSec": 9.4,
+      "paramF2": 0.6,
+      "camKeysDurArg": 9.4,
+      "camInputKeyRows": [
+        [
+          -3.4,
+          6.6,
+          2.0,
+          0.72,
+          36.0
+        ],
+        [
+          -2.8,
+          6.0,
+          1.9,
+          0.72,
+          35.0
+        ]
+      ],
+      "group2": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "group3": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "lightCues": [
+        {
+          "t": 0.0,
+          "kind": "mode",
+          "val": "low"
+        },
+        {
+          "t": 3.9,
+          "kind": "mode",
+          "val": "hazard"
+        },
+        {
+          "t": 5.7,
+          "kind": "mode",
+          "val": "low"
+        },
+        {
+          "t": 9.2,
+          "kind": "mode",
+          "val": "drl"
+        }
+      ],
+      "rawInitSmaliCompact": [
+        "const-string v1, \"diagonal\"",
+        "invoke-interface {v0, v1, v13}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-instance v14, Lcom/doubao/carlight/Car3dView$IntroSpec;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_39",
+        "new-array v9, v8, [F",
+        "fill-array-data v9, :array_3a",
+        "filled-new-array {v1, v9}, [[F",
+        "move-result-object v1",
+        "const v9, 0x41166666    # 9.4f",
+        "invoke-static {v9, v1}, Lcom/doubao/carlight/Car3dView;->camKeys(F[[F)[[F",
+        "move-result-object v17",
+        "new-array v1, v5, [F",
+        "fill-array-data v1, :array_3b",
+        "new-array v9, v5, [F",
+        "fill-array-data v9, :array_3c",
+        "new-array v10, v5, [F",
+        "fill-array-data v10, :array_3d",
+        "new-array v11, v5, [F",
+        "fill-array-data v11, :array_3e",
+        "filled-new-array {v1, v9, v10, v11}, [[F",
+        "move-result-object v18",
+        "new-array v1, v7, [F",
+        "fill-array-data v1, :array_3f",
+        "new-array v9, v7, [F",
+        "fill-array-data v9, :array_40",
+        "new-array v10, v7, [F",
+        "fill-array-data v10, :array_41",
+        "new-array v11, v7, [F",
+        "fill-array-data v11, :array_42",
+        "filled-new-array {v1, v9, v10, v11}, [[F",
+        "move-result-object v1",
+        "const v9, 0x4079999a    # 3.9f",
+        "invoke-static {v9}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v22",
+        "const v9, 0x40b66666    # 5.7f",
+        "invoke-static {v9}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v25",
+        "const v9, 0x41133333    # 9.2f",
+        "invoke-static {v9}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v28",
+        "const-string v29, \"mode\"",
+        "const-string v30, \"drl\"",
+        "const-string v20, \"mode\"",
+        "const-string v21, \"low\"",
+        "const-string v23, \"mode\"",
+        "const-string v24, \"hazard\"",
+        "const-string v26, \"mode\"",
+        "const-string v27, \"low\"",
+        "move-object/from16 v19, v2",
+        "filled-new-array/range {v19 .. v30}, [Ljava/lang/Object;",
+        "move-result-object v2",
+        "move-object/from16 v9, v19",
+        "invoke-static {v2}, Lcom/doubao/carlight/Car3dView;->cues([Ljava/lang/Object;)[Lcom/doubao/carlight/Car3dView$IntroCue;",
+        "move-result-object v20",
+        "const v15, 0x41166666    # 9.4f",
+        "const v16, 0x3f19999a    # 0.6f",
+        "move-object/from16 v19, v1"
+      ]
+    },
+    {
+      "key": "turn",
+      "durSec": 9.8,
+      "paramF2": 0.45,
+      "camKeysDurArg": 9.8,
+      "camInputKeyRows": [
+        [
+          0.6,
+          6.8,
+          1.5,
+          0.74,
+          38.0
+        ],
+        [
+          0.2,
+          6.2,
+          1.45,
+          0.74,
+          37.0
+        ]
+      ],
+      "group2": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "group3": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "lightCues": [
+        {
+          "t": 0.0,
+          "kind": "mode",
+          "val": "drl"
+        },
+        {
+          "t": 1.6,
+          "kind": "mode",
+          "val": "low"
+        },
+        {
+          "t": 4.3,
+          "kind": "mode",
+          "val": "unlock"
+        },
+        {
+          "t": 6.4,
+          "kind": "mode",
+          "val": "low"
+        },
+        {
+          "t": 9.6,
+          "kind": "mode",
+          "val": "drl"
+        }
+      ],
+      "rawInitSmaliCompact": [
+        "const-string v1, \"arc\"",
+        "invoke-interface {v0, v1, v14}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-instance v15, Lcom/doubao/carlight/Car3dView$IntroSpec;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_43",
+        "new-array v2, v8, [F",
+        "fill-array-data v2, :array_44",
+        "filled-new-array {v1, v2}, [[F",
+        "move-result-object v1",
+        "const v2, 0x411ccccd    # 9.8f",
+        "invoke-static {v2, v1}, Lcom/doubao/carlight/Car3dView;->camKeys(F[[F)[[F",
+        "move-result-object v18",
+        "new-array v1, v5, [F",
+        "fill-array-data v1, :array_45",
+        "new-array v2, v5, [F",
+        "fill-array-data v2, :array_46",
+        "new-array v10, v5, [F",
+        "fill-array-data v10, :array_47",
+        "new-array v11, v5, [F",
+        "fill-array-data v11, :array_48",
+        "filled-new-array {v1, v2, v10, v11}, [[F",
+        "move-result-object v1",
+        "new-array v2, v7, [F",
+        "fill-array-data v2, :array_49",
+        "new-array v10, v7, [F",
+        "fill-array-data v10, :array_4a",
+        "new-array v11, v7, [F",
+        "fill-array-data v11, :array_4b",
+        "new-array v13, v7, [F",
+        "fill-array-data v13, :array_4c",
+        "filled-new-array {v2, v10, v11, v13}, [[F",
+        "move-result-object v2",
+        "const v10, 0x3fcccccd    # 1.6f",
+        "invoke-static {v10}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v22",
+        "const v10, 0x4089999a    # 4.3f",
+        "invoke-static {v10}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v25",
+        "const v10, 0x40cccccd    # 6.4f",
+        "invoke-static {v10}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v28",
+        "const v10, 0x4119999a    # 9.6f",
+        "invoke-static {v10}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v31",
+        "const-string v32, \"mode\"",
+        "const-string v33, \"drl\"",
+        "const-string v20, \"mode\"",
+        "const-string v21, \"drl\"",
+        "const-string v23, \"mode\"",
+        "const-string v24, \"low\"",
+        "const-string v26, \"mode\"",
+        "const-string v27, \"unlock\"",
+        "const-string v29, \"mode\"",
+        "const-string v30, \"low\"",
+        "move-object/from16 v19, v9",
+        "filled-new-array/range {v19 .. v33}, [Ljava/lang/Object;",
+        "move-result-object v9",
+        "move-object/from16 v10, v19",
+        "invoke-static {v9}, Lcom/doubao/carlight/Car3dView;->cues([Ljava/lang/Object;)[Lcom/doubao/carlight/Car3dView$IntroCue;",
+        "move-result-object v21",
+        "const v16, 0x411ccccd    # 9.8f",
+        "const v17, 0x3ee66666    # 0.45f",
+        "move-object/from16 v19, v1",
+        "move-object/from16 v20, v2"
+      ]
+    },
+    {
+      "key": "rightturn",
+      "durSec": 3.55,
+      "paramF2": 0,
+      "camKeysDurArg": 3.55,
+      "camInputKeyRows": [
+        [
+          4.92,
+          3.09,
+          1.38,
+          0.74,
+          36.0
+        ],
+        [
+          4.92,
+          3.09,
+          1.38,
+          0.74,
+          36.0
+        ]
+      ],
+      "group2": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "group3": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "lightCues": [
+        {
+          "t": 0.0,
+          "kind": "mode",
+          "val": "left"
+        },
+        {
+          "t": 1.95,
+          "kind": "mode",
+          "val": "low"
+        },
+        {
+          "t": 2.85,
+          "kind": "mode",
+          "val": "drl"
+        }
+      ],
+      "rawInitSmaliCompact": [
+        "const-string v1, \"turn\"",
+        "invoke-interface {v0, v1, v15}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-instance v16, Lcom/doubao/carlight/Car3dView$IntroSpec;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_4d",
+        "new-array v2, v8, [F",
+        "fill-array-data v2, :array_4e",
+        "filled-new-array {v1, v2}, [[F",
+        "move-result-object v1",
+        "const v2, 0x40633333    # 3.55f",
+        "invoke-static {v2, v1}, Lcom/doubao/carlight/Car3dView;->camKeys(F[[F)[[F",
+        "move-result-object v1",
+        "new-array v2, v5, [F",
+        "fill-array-data v2, :array_4f",
+        "new-array v9, v5, [F",
+        "fill-array-data v9, :array_50",
+        "filled-new-array {v2, v9}, [[F",
+        "move-result-object v2",
+        "new-array v9, v7, [F",
+        "fill-array-data v9, :array_51",
+        "new-array v11, v7, [F",
+        "fill-array-data v11, :array_52",
+        "new-array v13, v7, [F",
+        "fill-array-data v13, :array_53",
+        "filled-new-array {v9, v11, v13}, [[F",
+        "move-result-object v9",
+        "const v11, 0x3ff9999a    # 1.95f",
+        "invoke-static {v11}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v22",
+        "const v11, 0x40366666    # 2.85f",
+        "invoke-static {v11}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v25",
+        "const-string v26, \"mode\"",
+        "const-string v27, \"drl\"",
+        "const-string v20, \"mode\"",
+        "const-string v21, \"left\"",
+        "const-string v23, \"mode\"",
+        "const-string v24, \"low\"",
+        "move-object/from16 v19, v10",
+        "filled-new-array/range {v19 .. v27}, [Ljava/lang/Object;",
+        "move-result-object v10",
+        "invoke-static {v10}, Lcom/doubao/carlight/Car3dView;->cues([Ljava/lang/Object;)[Lcom/doubao/carlight/Car3dView$IntroCue;",
+        "move-result-object v22",
+        "const v17, 0x40633333    # 3.55f",
+        "const/16 v18, 0x0",
+        "move-object/from16 v19, v1",
+        "move-object/from16 v20, v2",
+        "move-object/from16 v21, v9"
+      ]
+    },
+    {
+      "key": "rightout",
+      "durSec": 2.85,
+      "paramF2": 0,
+      "camKeysDurArg": 2.85,
+      "camInputKeyRows": [
+        [
+          4.92,
+          3.09,
+          1.38,
+          0.74,
+          36.0
+        ],
+        [
+          4.92,
+          3.09,
+          1.38,
+          0.74,
+          36.0
+        ]
+      ],
+      "group2": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "group3": [
+        {
+          "floatArray": []
+        },
+        {
+          "floatArray": []
+        }
+      ],
+      "lightCues": [
+        {
+          "t": 0.1,
+          "kind": "mode",
+          "val": "drl"
+        },
+        {
+          "t": 0.3,
+          "kind": "mode",
+          "val": "low"
+        },
+        {
+          "t": 1.85,
+          "kind": "mode",
+          "val": "off"
+        }
+      ],
+      "rawInitSmaliCompact": [
+        "move-object/from16 v1, v16",
+        "const-string v2, \"rightturn\"",
+        "invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "new-instance v13, Lcom/doubao/carlight/Car3dView$IntroSpec;",
+        "new-array v1, v8, [F",
+        "fill-array-data v1, :array_54",
+        "new-array v2, v8, [F",
+        "fill-array-data v2, :array_55",
+        "filled-new-array {v1, v2}, [[F",
+        "move-result-object v1",
+        "const v2, 0x40366666    # 2.85f",
+        "invoke-static {v2, v1}, Lcom/doubao/carlight/Car3dView;->camKeys(F[[F)[[F",
+        "move-result-object v16",
+        "new-array v1, v5, [F",
+        "fill-array-data v1, :array_56",
+        "new-array v2, v5, [F",
+        "fill-array-data v2, :array_57",
+        "filled-new-array {v1, v2}, [[F",
+        "move-result-object v17",
+        "new-array v1, v7, [F",
+        "fill-array-data v1, :array_58",
+        "new-array v2, v7, [F",
+        "fill-array-data v2, :array_59",
+        "filled-new-array {v1, v2}, [[F",
+        "move-result-object v18",
+        "const v1, 0x3dcccccd    # 0.1f",
+        "invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v19",
+        "const v1, 0x3e99999a    # 0.3f",
+        "invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v22",
+        "const v1, 0x3feccccd    # 1.85f",
+        "invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;",
+        "move-result-object v25",
+        "const-string v26, \"mode\"",
+        "const-string v27, \"off\"",
+        "const-string v20, \"mode\"",
+        "const-string v21, \"drl\"",
+        "const-string v23, \"mode\"",
+        "const-string v24, \"low\"",
+        "filled-new-array/range {v19 .. v27}, [Ljava/lang/Object;",
+        "move-result-object v1",
+        "invoke-static {v1}, Lcom/doubao/carlight/Car3dView;->cues([Ljava/lang/Object;)[Lcom/doubao/carlight/Car3dView$IntroCue;",
+        "move-result-object v19",
+        "const v14, 0x40366666    # 2.85f",
+        "const/4 v15, 0x0"
+      ]
+    }
+  ],
+  "camKeysHelperNote": ".method private static varargs camKeys(F[[F)[[F (raw input rows passed to camKeys are in camInputKeyRows; runtime calls camKeys(dur, rows) to resample to 60Hz frames)",
+  "lightCueSchema": "cues are IntroCue(t:float seconds, kind:String, val:String) built from triples (Float(t), kind, val) via cues(Object...) varargs; kind is 'mode' and val is a light state key such as off, drl, low, welcome, unlock, hazard, left. First cue t defaults to 0.0s (smali const/4 0x0)."
+}
